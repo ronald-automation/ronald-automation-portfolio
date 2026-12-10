@@ -44,6 +44,18 @@
     background-size: 20px 20px;
   }
 
+  /* Hero-only ambient pulse over the static dot grid. */
+  .pulse-layer {
+    @apply pointer-events-none absolute inset-0 overflow-hidden;
+  }
+
+  .pulse-dot {
+    @apply absolute h-[3px] w-[3px] rounded-full bg-ink opacity-0;
+    animation-name: dot-pulse;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -66,6 +78,20 @@
   }
 }
 
+@keyframes dot-pulse {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  17.5% {
+    opacity: 0.16;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes drawer-enter {
   from {
     opacity: 0;
@@ -84,5 +110,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .pulse-dot {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

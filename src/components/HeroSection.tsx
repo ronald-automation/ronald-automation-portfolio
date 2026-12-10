@@ -1,13 +1,44 @@
 import { hero } from '../data/portfolioData'
 
+// Scattered dots that slowly pulse over the static dot-grid. Decorative only.
+const pulseDots = [
+  { x: 8, y: 14, duration: 19, delay: 3 },
+  { x: 23, y: 68, duration: 23, delay: 11 },
+  { x: 34, y: 22, duration: 17, delay: 7 },
+  { x: 47, y: 82, duration: 21, delay: 1 },
+  { x: 56, y: 34, duration: 25, delay: 14 },
+  { x: 63, y: 9, duration: 18, delay: 9 },
+  { x: 71, y: 58, duration: 22, delay: 5 },
+  { x: 79, y: 88, duration: 20, delay: 12 },
+  { x: 86, y: 28, duration: 24, delay: 2 },
+  { x: 91, y: 63, duration: 16, delay: 8 },
+  { x: 15, y: 91, duration: 26, delay: 15 },
+  { x: 68, y: 79, duration: 18, delay: 6 },
+]
+
 export function HeroSection() {
   return (
     <section
       id="hero"
-      className="dot-grid border-b border-ink/15 bg-canvas"
+      className="dot-grid relative overflow-hidden border-b border-ink/15 bg-canvas"
       aria-labelledby="hero-heading"
     >
-      <div className="shell py-16 md:py-24 lg:py-28">
+      <div className="pulse-layer" aria-hidden="true">
+        {pulseDots.map((dot) => (
+          <span
+            key={`${dot.x}-${dot.y}`}
+            className="pulse-dot"
+            style={{
+              left: `${dot.x}%`,
+              top: `${dot.y}%`,
+              animationDuration: `${dot.duration}s`,
+              animationDelay: `-${dot.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="shell relative z-10 py-16 md:py-24 lg:py-28">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-14 min-[1680px]:grid-cols-[minmax(0,1fr)_460px]">
           <div>
             <div className="mb-7 flex items-center gap-3">
