@@ -28,6 +28,13 @@
     @apply mx-auto w-full max-w-shell px-5 sm:px-8;
   }
 
+  /* Wider step on very wide viewports so side margins stay under ~10%. */
+  @media (min-width: 1680px) {
+    .shell {
+      max-width: 1560px;
+    }
+  }
+
   .mono-label {
     @apply font-mono text-[11px] uppercase tracking-[0.16em];
   }

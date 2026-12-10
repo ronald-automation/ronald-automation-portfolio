@@ -15,7 +15,9 @@ const sectionHeading =
 export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
   const [activeTabId, setActiveTabId] = useState('image-0')
   const [isZoomed, setIsZoomed] = useState(false)
+  const [tabScroll, setTabScroll] = useState({ canLeft: false, canRight: false })
   const panelRef = useRef<HTMLDivElement>(null)
+  const tabListRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const isZoomedRef = useRef(false)
 
@@ -73,6 +75,37 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
       previouslyFocused?.focus()
     }
   }, [onClose])
+
+  const updateTabScroll = () => {
+    const el = tabListRef.current
+    if (!el) return
+    const canLeft = el.scrollLeft > 1
+    const canRight = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
+    setTabScroll((prev) =>
+      prev.canLeft === canLeft && prev.canRight === canRight ? prev : { canLeft, canRight },
+    )
+  }
+
+  useEffect(() => {
+    updateTabScroll()
+    const el = tabListRef.current
+    if (!el) return
+    const observer = new ResizeObserver(updateTabScroll)
+    observer.observe(el)
+    window.addEventListener('resize', updateTabScroll)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', updateTabScroll)
+    }
+  }, [project.id])
+
+  const scrollTabsBy = (direction: 1 | -1) => {
+    const el = tabListRef.current
+    if (!el) return
+    const firstTab = el.querySelector<HTMLElement>('[role="tab"]')
+    const step = (firstTab?.offsetWidth ?? 120) + 4
+    el.scrollBy({ left: step * direction, behavior: 'smooth' })
+  }
 
   const moveTab = (direction: 1 | -1) => {
     const index = tabs.findIndex((tab) => tab.id === activeTabId)
@@ -153,47 +186,91 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             </a>
           </div>
 
-          <div
-            role="tablist"
-            aria-label={`${project.name} workflows`}
-            className="no-scrollbar sticky top-0 z-10 flex flex-nowrap gap-1 overflow-x-auto border-b border-grid bg-white px-3 md:px-6"
-          >
-            {tabs.map((tab) => {
-              const isActive = tab.id === activeTabId
-              return (
-                <button
-                  key={tab.id}
-                  id={`tab-${project.id}-${tab.id}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={isActive}
-                  aria-controls={`panel-${project.id}-${tab.id}`}
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => setActiveTabId(tab.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'ArrowRight') {
-                      event.preventDefault()
-                      moveTab(1)
-                    }
-                    if (event.key === 'ArrowLeft') {
-                      event.preventDefault()
-                      moveTab(-1)
-                    }
-                  }}
-                  className={`relative whitespace-nowrap px-3 py-3.5 text-[12.5px] font-semibold transition-colors ${
-                    isActive ? 'text-ink' : 'text-ink/50 hover:text-ink'
-                  }`}
-                >
-                  {tab.name}
-                  <span
-                    className={`absolute inset-x-2 bottom-0 h-[3px] ${
-                      isActive ? 'bg-ember' : 'bg-transparent'
+          <div className="sticky top-0 z-10 flex items-stretch border-b border-grid bg-white">
+            <button
+              type="button"
+              onClick={() => scrollTabsBy(-1)}
+              disabled={!tabScroll.canLeft}
+              aria-label="Previous tab"
+              className="flex w-9 shrink-0 items-center justify-center border-r border-grid text-ink transition-colors hover:bg-canvas disabled:cursor-default disabled:text-ink/25 disabled:hover:bg-white"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="square"
+              >
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+
+            <div
+              ref={tabListRef}
+              role="tablist"
+              aria-label={`${project.name} workflows`}
+              onScroll={updateTabScroll}
+              className="no-scrollbar flex flex-1 flex-nowrap gap-1 overflow-x-auto px-1 md:px-2"
+            >
+              {tabs.map((tab) => {
+                const isActive = tab.id === activeTabId
+                return (
+                  <button
+                    key={tab.id}
+                    id={`tab-${project.id}-${tab.id}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    aria-controls={`panel-${project.id}-${tab.id}`}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => setActiveTabId(tab.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'ArrowRight') {
+                        event.preventDefault()
+                        moveTab(1)
+                      }
+                      if (event.key === 'ArrowLeft') {
+                        event.preventDefault()
+                        moveTab(-1)
+                      }
+                    }}
+                    className={`relative whitespace-nowrap px-3 py-3.5 text-[12.5px] font-semibold transition-colors ${
+                      isActive ? 'text-ink' : 'text-ink/50 hover:text-ink'
                     }`}
-                    aria-hidden="true"
-                  />
-                </button>
-              )
-            })}
+                  >
+                    {tab.name}
+                    <span
+                      className={`absolute inset-x-2 bottom-0 h-[3px] ${
+                        isActive ? 'bg-ember' : 'bg-transparent'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                )
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollTabsBy(1)}
+              disabled={!tabScroll.canRight}
+              aria-label="Next tab"
+              className="flex w-9 shrink-0 items-center justify-center border-l border-grid text-ink transition-colors hover:bg-canvas disabled:cursor-default disabled:text-ink/25 disabled:hover:bg-white"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.2}
+                strokeLinecap="square"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
 
           <div className="px-5 py-7 md:px-8 md:py-9">

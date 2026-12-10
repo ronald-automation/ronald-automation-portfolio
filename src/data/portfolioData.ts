@@ -637,7 +637,8 @@ export const projects: Project[] = [
       },
       {
         title: 'Send the updates',
-        detail: 'Gmail sends the confirmation, tracking and status notes without anyone copying details by hand.',
+        detail:
+          'Gmail sends the confirmation, tracking and status notes at every stage, so the customer is never left wondering — no one copies details by hand.',
       },
       {
         title: 'Apply the rules',
@@ -646,13 +647,12 @@ export const projects: Project[] = [
       },
       {
         title: 'Close the loop',
-        detail:
-          'A daily run archives finished orders, syncs contacts to HubSpot and posts the day summary in Slack.',
+        detail: 'A daily run archives finished orders and syncs contacts to HubSpot.',
       },
     ],
     guardrails: [
       'One refund and cancellation rule table decides every case, so two customers get the same answer.',
-      'Bulk orders and mid-craft changes never auto-approve. They go to Slack with the order context.',
+      'Customers can only request shipping-detail changes after an order is placed — never changes to the order itself. Cancellations follow stage-based rules, and orders already in crafting or completed trigger a Slack alert so the manager can assess work and materials before contacting the customer.',
       'Shipping rates come from EasyPost per parcel, and the label count must match the parcel count.',
       'Every status change writes to Sheets and Trello, so the board and the record cannot drift apart.',
     ],
