@@ -1,5 +1,4 @@
 import type { Project } from '../data/portfolioData'
-import { TierBadge } from './TierBadge'
 
 interface ProjectCardProps {
   project: Project
@@ -17,10 +16,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       aria-haspopup="dialog"
       className="group flex h-full w-full flex-col border border-ink bg-white p-5 text-left shadow-offset-ember transition-transform duration-150 hover:-translate-y-1 sm:p-6"
     >
-      <span className="flex items-center justify-between gap-3">
-        <span className="mono-label text-[10px] text-ink/45">System {project.number}</span>
-        <TierBadge tier={project.tier} />
-      </span>
+      <span className="mono-label block text-[10px] text-ink/45">System {project.number}</span>
 
       <span className="mt-4 block text-[19px] font-bold leading-snug text-ink">{project.name}</span>
       {project.demo && (
