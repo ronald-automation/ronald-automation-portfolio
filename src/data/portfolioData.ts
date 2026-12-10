@@ -21,6 +21,7 @@ export const navItems: NavItem[] = [
   { label: 'Systems', href: '#projects' },
   { label: 'Services', href: '#services' },
   { label: 'Process', href: '#process' },
+  { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
 ]
 

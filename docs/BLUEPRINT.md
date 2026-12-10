@@ -26,9 +26,9 @@ Updated December 10, 2026. This version matches the current build and the v13 ca
 
 ## 2. Site Structure and Navigation
 
-Nav order follows the actual page order: Sticky header → Systems (#projects) → Services (#services) → Process (#process) → FAQ (#faq).
+Nav order follows the actual page order: Sticky header → Systems (#projects) → Services (#services) → Process (#process) → About (#about) → FAQ (#faq).
 
-Hero (#hero), Approach (#approach), About (#about) and Contact (#contact) have no direct nav link. They are reached by scrolling or through the header CTA (→ #contact). An optional "About" nav link can be added later.
+Hero (#hero), Approach (#approach) and Contact (#contact) have no direct nav link. They are reached by scrolling or through the header CTA (→ #contact).
 
 | # | Section | Anchor | Goal |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ These were copied from the previous blueprint, where two long URLs were line-wra
 
 ## 9. Build Plan and Status (Freebuff, 3 prompts)
 
-**Prompt 1 — Foundation, Theme and Positioning:** design system (Section 1), sticky header with nav order Systems → Services → Process → FAQ, Hero (#hero), Approach (#approach). Data stays modular in src/data/portfolioData.ts; components are named predictably (HeroSection.tsx, ApproachSection.tsx).
+**Prompt 1 — Foundation, Theme and Positioning:** design system (Section 1), sticky header with nav order Systems → Services → Process → About → FAQ, Hero (#hero), Approach (#approach). Data stays modular in src/data/portfolioData.ts; components are named predictably (HeroSection.tsx, ApproachSection.tsx).
 
 **Prompt 2 — Interactive 6-Project Grid and Drawer (#projects):** filter pills All (6), n8n, Make.com, Zapier, Customer Ops, Back-Office, using the tags in Section 4. 2-column grid, 1px navy border and 4px orange bottom-right accent, stack tags, one benchmark highlight (no complexity badge), "View Architecture & Workflows →" trigger opening a slide-over drawer (modal on mobile) per the drawer contents in Section 4.
 

@@ -8,7 +8,7 @@ export function AboutSection() {
       aria-labelledby="about-heading"
     >
       <div className="shell py-16 md:py-24">
-        <div className="grid gap-12 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-start lg:gap-16">
           <div>
             <div className="relative border border-ink bg-canvas shadow-offset-ember">
               <span
@@ -19,26 +19,14 @@ export function AboutSection() {
                 src={about.headshotSrc}
                 alt="Ronald James Montebon"
                 className="block aspect-[4/5] w-full object-cover"
-                width={320}
-                height={400}
+                width={420}
+                height={525}
                 loading="lazy"
               />
               <p className="mono-label border-t border-ink bg-white px-4 py-3 text-[9px] text-ink/55">
                 {about.monogram} / AI AUTOMATION SPECIALIST
               </p>
             </div>
-
-            <p className="mono-label mt-8 text-ink/45">{about.stackLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {about.stack.map((tool) => (
-                <li
-                  key={tool}
-                  className="inline-flex items-center border border-ink bg-white px-2.5 py-1.5 font-mono text-[11px] tracking-[0.04em] text-ink"
-                >
-                  {tool}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div>
@@ -52,6 +40,18 @@ export function AboutSection() {
             <p className="mt-6 max-w-2xl border-l-2 border-ember pl-5 text-base leading-[1.75] text-ink/75">
               {about.body}
             </p>
+
+            <p className="mono-label mt-10 text-ink/45">{about.stackLabel}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {about.stack.map((tool) => (
+                <li
+                  key={tool}
+                  className="inline-flex items-center border border-ink bg-white px-2.5 py-1.5 font-mono text-[11px] tracking-[0.04em] text-ink"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
