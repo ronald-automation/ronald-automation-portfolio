@@ -1,7 +1,7 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 10, 2026 — Scan sweep extended to every dot-grid section; one-time scroll reveals on the white sections; animated margin accent lines.
+December 10, 2026 — Text that sat on the dots in `#hero`, `#projects` and `#process` now has a white plate; each process step is one bordered card.
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning
@@ -63,6 +63,13 @@ December 10, 2026 — Scan sweep extended to every dot-grid section; one-time sc
 - Reduced motion: `display: none` on every `.sweep-dots` and every `.margin-line-pulse`, and `[data-reveal]` is forced to `opacity: 1` with no animation. Content shows in its final state at once.
 - All three effects live on `pointer-events: none`, `aria-hidden="true"` layers, or on decorative opacity only, so no interactive element, click target or layout box changes.
 
+### Readability round: text that sat straight on the dots
+- Exposed text found in the three sweep sections. `#hero`: the kicker line, the `h1`, the subheadline, and the `TOOLING` label of the capability row (the chips beside it were already white boxes). `#projects`: the `04 / Systems` eyebrow, the `h2`, the lead paragraph, and the `Showing N of 6 systems` caption. `#process`: the `05 / PROCESS` eyebrow, the `How I Work` heading, the lead paragraph, and every step title and description, which floated under the numbered box.
+- Backing style reused, not new: the 1px `ink` border on a white fill that the service cards, project cards and hero chips already use. No shadow, no new radius, no new colour.
+- `#process` steps: the numbered box is now the header strip of one card per step. Each card is a single `border border-ink bg-white` box with a `border-b border-grid` divider, the number in its old bordered white square, a `/ STEP` mono label, then the title and description inside the same card. The connector lines between numbers are gone, because they cannot cross card borders. Grid stays 5 columns from 768px and one column below it.
+- Header text: each dot-grid section opens with one white `border border-ink` plate that holds its eyebrow, heading and lead. Hero plate and the hero capability label chip use the same border as the run-log panel; project and process plates use the same border as their own cards.
+- The dots and the sweep still run behind all of this. Nothing was removed; a white surface now sits between the text and the moving dots.
+
 ### Links and behavior
 - New-tab links carry `target="_blank"`, `rel="noopener noreferrer"` and an `sr-only` "(opens in a new tab)" note: header CTA (desktop and mobile menu), hero primary CTA, 3 Services buttons, the FAQ booking button, the footer CTA and the Upwork, OnlineJobs.ph and LinkedIn buttons.
 - Same-tab on purpose: `#hero`, `#projects`, `#services`, `#process`, `#about`, `#faq` anchors, both `mailto:` links, and the drawer's "Download Full Case Study PDF" (it has `download`).
@@ -84,6 +91,7 @@ December 10, 2026 — Scan sweep extended to every dot-grid section; one-time sc
 - Reduced motion emulated across all three effects: 3 sweep layers `display: none`, 8 pulses `display: none`, all 22 reveal elements at opacity 1, and `document.getAnimations().length` is 0. The hero grid layer stays at `transform: none` after scrolling.
 - Parallax unchanged: `matrix(1, 0, 0, 1, 0, 60)` at 120px of scroll. No console errors and no failed requests during a full load, scroll to `#faq` and back. Cumulative layout shift recorded 0.0001.
 - Frame timing: 16.7ms per frame with all animations paused, 23-31ms while scrolling with the sweep and pulses running in this cloud browser. The numbers vary run to run on the shared VM, and no CSS change (layer promotion, containment, `will-change`) moved them.
+- Readability round checks on the live site (deployment `dep-3eae524b-process-cards-20261210-1`): stills of `#process` before and after at 1440px, plus after at 768px and 390px. All 5 step cards read `0.8px` (1 CSS px at this zoom) `rgb(15, 30, 54)` border on `rgb(255, 255, 255)` fill, all 202px tall at 1440px, so the titles and descriptions now sit on white. Header plates exist in `#hero`, `#projects` and `#process`. Three `.sweep-dots` layers still run, one `running` and two `paused` off-screen. Layout shift at load is 0, no console errors, no sideways scroll at 390px or 768px, and no element in the three sections crosses the viewport edge at those widths. Hero plate measures 350px inside a 390px viewport.
 - Sweep checks at 1440px on the live site: four stills taken at 0, 2, 4 and 6 seconds of the 8-second loop show the lit band at the top-left corner, then the left/centre, then centre-right, then the bottom-right corner. `mask-position` read 86%, 65%, 40% and 15% at those shots. No console errors, no failed requests, hero height 914.9px before and after, about 16.8ms per frame while scrolling. Parallax still reads `translate3d(0, 60px, 0)` at 120px of scroll. With reduced motion emulated the sweep layer is `display: none`, 0 running animations, and the grid layer keeps `transform: none` after scrolling.
 
 ## Next exact step

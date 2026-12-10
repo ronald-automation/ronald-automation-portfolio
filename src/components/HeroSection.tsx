@@ -16,21 +16,25 @@ export function HeroSection() {
       <div className="shell relative z-10 py-16 md:py-24 lg:py-28">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-14 min-[1680px]:grid-cols-[minmax(0,1fr)_460px]">
           <div>
-            <div className="mb-7 flex items-center gap-3">
-              <span className="h-2.5 w-2.5 shrink-0 bg-ember" aria-hidden="true" />
-              <p className="mono-label text-ink/65">{hero.kicker}</p>
+            {/* White plate behind the intro copy. Same 1px ink border and white
+                fill as the run-log panel and the capability chips. */}
+            <div className="border border-ink bg-white p-5 sm:p-7 lg:p-8">
+              <div className="mb-7 flex items-center gap-3">
+                <span className="h-2.5 w-2.5 shrink-0 bg-ember" aria-hidden="true" />
+                <p className="mono-label text-ink/65">{hero.kicker}</p>
+              </div>
+
+              <h1
+                id="hero-heading"
+                className="max-w-3xl text-[2.05rem] font-extrabold leading-[1.14] tracking-[-0.02em] text-ink sm:text-[2.75rem] lg:text-[3.25rem]"
+              >
+                {hero.headline}
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-base leading-[1.7] text-ink/75 md:text-[17px]">
+                {hero.subheadline}
+              </p>
             </div>
-
-            <h1
-              id="hero-heading"
-              className="max-w-3xl text-[2.05rem] font-extrabold leading-[1.14] tracking-[-0.02em] text-ink sm:text-[2.75rem] lg:text-[3.25rem]"
-            >
-              {hero.headline}
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-base leading-[1.7] text-ink/75 md:text-[17px]">
-              {hero.subheadline}
-            </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
               <a
@@ -48,7 +52,9 @@ export function HeroSection() {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-ink/20 pt-6">
-              <span className="mono-label mr-1 text-ink/45">{hero.capabilityLabel}</span>
+              <span className="mono-label mr-1 inline-flex items-center border border-ink bg-white px-2.5 py-1.5 text-ink/50">
+                {hero.capabilityLabel}
+              </span>
               {hero.capabilities.map((tool) => (
                 <span
                   key={tool}

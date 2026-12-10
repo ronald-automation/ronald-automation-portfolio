@@ -11,32 +11,38 @@ export function ProcessSection() {
       <DotGridLayer />
 
       <div className="shell relative z-10 py-16 md:py-24">
-        <p className="mono-label text-ink/45">{process.eyebrow}</p>
+        {/* White plate keeps the header text off the moving dots. Same 1px ink
+            border and white fill as the service cards. */}
+        <div className="max-w-3xl border border-ink bg-white p-5 sm:p-7">
+          <p className="mono-label text-ink/45">{process.eyebrow}</p>
 
-        <h2
-          id="process-heading"
-          className="mt-4 max-w-3xl text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
-        >
-          {process.heading}
-        </h2>
+          <h2
+            id="process-heading"
+            className="mt-4 text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
+          >
+            {process.heading}
+          </h2>
 
-        <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink/70">{process.lead}</p>
+          <p className="mt-5 text-base leading-[1.7] text-ink/70">{process.lead}</p>
+        </div>
 
-        <ol className="mt-12 grid gap-0 md:grid-cols-5">
-          {process.steps.map((step, index) => (
-            <li key={step.number} className="relative flex gap-4 md:block">
-              <div className="flex flex-col items-center md:w-full md:flex-row" aria-hidden="true">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-ink bg-white font-mono text-[12px] font-semibold text-ink md:shadow-offset-ember">
+        <ol className="mt-10 grid gap-3 md:grid-cols-5 md:gap-3">
+          {process.steps.map((step) => (
+            <li key={step.number} className="flex flex-col border border-ink bg-white">
+              {/* The number box from before, now the card header. */}
+              <div className="flex items-center gap-3 border-b border-grid px-4 py-3 md:px-3.5">
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center border border-ink bg-white font-mono text-[12px] font-semibold text-ink"
+                  aria-hidden="true"
+                >
                   {step.number}
                 </span>
-                {index < process.steps.length - 1 && (
-                  <span className="w-px flex-1 bg-ink/25 md:ml-3 md:h-px md:w-auto md:flex-1 md:bg-ink/20" />
-                )}
+                <span className="mono-label text-[10px] text-ink/40">/ STEP</span>
               </div>
 
-              <div className="pb-8 md:pb-0 md:pr-4 md:pt-5">
+              <div className="flex flex-1 flex-col px-4 py-4 md:px-3.5">
                 <h3 className="text-[15px] font-bold leading-snug text-ink">{step.title}</h3>
-                <p className="mt-2 text-[13px] leading-[1.6] text-ink/65">{step.detail}</p>
+                <p className="mt-2 text-[13px] leading-[1.6] text-ink/70">{step.detail}</p>
               </div>
             </li>
           ))}

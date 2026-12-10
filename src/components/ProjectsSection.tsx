@@ -26,20 +26,24 @@ export function ProjectsSection() {
       <DotGridLayer />
 
       <div className="shell relative z-10 py-16 md:py-24">
-        <p className="mono-label text-ink/45">04 / Systems</p>
+        {/* White plate keeps the header text off the moving dots. Same 1px ink
+            border and white fill as the project cards. */}
+        <div className="max-w-3xl border border-ink bg-white p-5 sm:p-7">
+          <p className="mono-label text-ink/45">04 / Systems</p>
 
-        <h2
-          id="projects-heading"
-          className="mt-4 max-w-3xl text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
-        >
-          Production-Style Automation Systems
-        </h2>
+          <h2
+            id="projects-heading"
+            className="mt-4 text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
+          >
+            Production-Style Automation Systems
+          </h2>
 
-        <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink/70">
-          Six builds, from a single-page FAQ agent to a guarded twelve-scenario order system — each
-          one built to scale with you as volume and complexity grow. Open a card to inspect the
-          architecture, the guardrails and the modeled scope.
-        </p>
+          <p className="mt-5 text-base leading-[1.7] text-ink/70">
+            Six builds, from a single-page FAQ agent to a guarded twelve-scenario order system —
+            each one built to scale with you as volume and complexity grow. Open a card to inspect
+            the architecture, the guardrails and the modeled scope.
+          </p>
+        </div>
 
         <div className="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter systems">
           {projectFilters.map((filter) => {
@@ -62,7 +66,10 @@ export function ProjectsSection() {
           })}
         </div>
 
-        <p className="mono-label mt-5 text-[9px] text-ink/40" aria-live="polite">
+        <p
+          className="mono-label mt-5 inline-flex w-fit border border-ink bg-white px-2.5 py-1.5 text-[9px] text-ink/45"
+          aria-live="polite"
+        >
           Showing {filteredProjects.length} of {projects.length} systems
         </p>
 
