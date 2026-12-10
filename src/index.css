@@ -49,8 +49,18 @@
     @apply pointer-events-none absolute inset-0 overflow-hidden;
   }
 
+  /* Shifting copy of the static hero grid. Sits behind the content. */
+  .dot-grid-layer {
+    @apply pointer-events-none absolute inset-x-0 z-0;
+    top: -80px;
+    bottom: -80px;
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+    transform: translate3d(0, 0, 0);
+  }
+
   .pulse-dot {
-    @apply absolute h-[3px] w-[3px] rounded-full bg-ink opacity-0;
+    @apply absolute h-[5px] w-[5px] rounded-full bg-ink opacity-0;
     animation-name: dot-pulse;
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
@@ -84,7 +94,7 @@
     opacity: 0;
   }
   17.5% {
-    opacity: 0.16;
+    opacity: 0.45;
   }
   25%,
   100% {
@@ -115,5 +125,9 @@
   .pulse-dot {
     animation: none !important;
     opacity: 0 !important;
+  }
+
+  .dot-grid-layer {
+    transform: none !important;
   }
 }

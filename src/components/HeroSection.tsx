@@ -1,29 +1,70 @@
+import { useEffect, useRef } from 'react'
 import { hero } from '../data/portfolioData'
 
 // Scattered dots that slowly pulse over the static dot-grid. Decorative only.
 const pulseDots = [
-  { x: 8, y: 14, duration: 19, delay: 3 },
-  { x: 23, y: 68, duration: 23, delay: 11 },
-  { x: 34, y: 22, duration: 17, delay: 7 },
-  { x: 47, y: 82, duration: 21, delay: 1 },
-  { x: 56, y: 34, duration: 25, delay: 14 },
-  { x: 63, y: 9, duration: 18, delay: 9 },
-  { x: 71, y: 58, duration: 22, delay: 5 },
-  { x: 79, y: 88, duration: 20, delay: 12 },
-  { x: 86, y: 28, duration: 24, delay: 2 },
-  { x: 91, y: 63, duration: 16, delay: 8 },
+  { x: 4, y: 14, duration: 19, delay: 3 },
+  { x: 11, y: 62, duration: 23, delay: 11 },
   { x: 15, y: 91, duration: 26, delay: 15 },
+  { x: 20, y: 34, duration: 18, delay: 6 },
+  { x: 23, y: 68, duration: 17, delay: 9 },
+  { x: 29, y: 8, duration: 21, delay: 1 },
+  { x: 34, y: 22, duration: 17, delay: 7 },
+  { x: 38, y: 78, duration: 24, delay: 13 },
+  { x: 43, y: 46, duration: 20, delay: 4 },
+  { x: 47, y: 82, duration: 21, delay: 1 },
+  { x: 52, y: 18, duration: 16, delay: 10 },
+  { x: 56, y: 56, duration: 25, delay: 14 },
+  { x: 61, y: 90, duration: 22, delay: 5 },
+  { x: 65, y: 30, duration: 19, delay: 2 },
+  { x: 71, y: 58, duration: 22, delay: 5 },
+  { x: 76, y: 12, duration: 18, delay: 12 },
+  { x: 79, y: 88, duration: 20, delay: 12 },
+  { x: 84, y: 40, duration: 23, delay: 7 },
+  { x: 88, y: 70, duration: 17, delay: 15 },
+  { x: 92, y: 24, duration: 24, delay: 2 },
+  { x: 95, y: 58, duration: 16, delay: 8 },
   { x: 68, y: 79, duration: 18, delay: 6 },
 ]
 
 export function HeroSection() {
+  const gridLayerRef = useRef<HTMLDivElement>(null)
+
+  // Shift the hero grid slower than the page as it scrolls past. Runs only on
+  // scroll, one rAF per scroll burst, and not at all with reduced motion.
+  useEffect(() => {
+    const layer = gridLayerRef.current
+    if (!layer) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const offset = Math.max(-70, Math.min(70, window.scrollY * 0.5))
+      layer.style.transform = `translate3d(0, ${offset}px, 0)`
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    update()
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
     <section
       id="hero"
-      className="dot-grid relative overflow-hidden border-b border-ink/15 bg-canvas"
+      className="relative overflow-hidden border-b border-ink/15 bg-canvas"
       aria-labelledby="hero-heading"
     >
-      <div className="pulse-layer" aria-hidden="true">
+      <div ref={gridLayerRef} className="dot-grid-layer" aria-hidden="true" />
+
+      <div className="pulse-layer z-0" aria-hidden="true">
         {pulseDots.map((dot) => (
           <span
             key={`${dot.x}-${dot.y}`}

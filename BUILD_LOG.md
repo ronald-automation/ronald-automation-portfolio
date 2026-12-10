@@ -45,11 +45,12 @@ December 10, 2026 — Hero dot-grid pulse added; build log consolidated to match
 ### Hero run-log card
 - The card fills its column at 1440px (400px) and at 1680/1920px (460px), up from a fixed 340px. Header, row padding, step numbers, labels, detail text, badges and footer scale up with it on desktop only. Content and styling are unchanged.
 
-### Hero dot-grid pulse
-- Decorative overlay inside `#hero` only. The static dot grid is unchanged.
-- CSS only: 12 absolutely positioned 3px dots, each with its own `animation-duration` (16–26s) and `animation-delay`, so the pulses stagger. Opacity goes 0 → 0.16 → 0 once per cycle, which is a 2–4 second pulse. No JS runs per frame.
+### Hero dot-grid pulse and parallax
+- Decorative layers inside `#hero` only. The dot pattern and its 20px spacing are unchanged.
+- Pulse, CSS only: 22 absolutely positioned 5px dots, each with its own `animation-duration` (16–26s) and `animation-delay`, so the pulses stagger. Opacity goes 0 → 0.45 → 0 once per cycle, which is a 2–4 second pulse. No JS runs per frame.
+- Parallax: the grid sits on its own layer with an 80px overhang top and bottom. A passive scroll listener, one rAF per scroll burst, sets `translate3d(0, scrollY * 0.5, 0)` capped at 70px. The layer is composited, so scrolling stays smooth, and nothing runs while the page is idle.
 - Opacity-only animation on a `pointer-events: none`, `aria-hidden` layer, so no layout shift, no pointer interference and minimal repaint.
-- `prefers-reduced-motion: reduce` sets `animation: none` and keeps the dots at opacity 0, so the page falls back to the static grid with no animation.
+- `prefers-reduced-motion: reduce` sets `animation: none` and keeps the dots at opacity 0, so   both effects are off, the grid layer is forced to `transform: none`, the scroll listener is skipped, and the page shows a fully static grid.
 
 ### Links and behavior
 - New-tab links carry `target="_blank"`, `rel="noopener noreferrer"` and an `sr-only` "(opens in a new tab)" note: header CTA (desktop and mobile menu), hero primary CTA, 3 Services buttons, the FAQ booking button, the footer CTA and the Upwork, OnlineJobs.ph and LinkedIn buttons.
