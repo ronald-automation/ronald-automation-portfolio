@@ -15,20 +15,14 @@ export function AboutSection() {
                 className="absolute left-0 top-0 h-3 w-3 border-b border-r border-ink bg-ember"
                 aria-hidden="true"
               />
-              {/* Photo slot: drop the headshot at public/images/headshot.webp, then uncomment. */}
-              {/* <img
+              <img
                 src={about.headshotSrc}
                 alt="Ronald James Montebon"
-                className="block h-full w-full object-cover"
+                className="block aspect-[4/5] w-full object-cover"
                 width={320}
                 height={400}
                 loading="lazy"
-              /> */}
-              <div className="flex aspect-[4/5] items-center justify-center">
-                <span className="font-mono text-[54px] font-semibold tracking-[0.08em] text-ink">
-                  {about.monogram}
-                </span>
-              </div>
+              />
               <p className="mono-label border-t border-ink bg-white px-4 py-3 text-[9px] text-ink/55">
                 {about.monogram} / AI AUTOMATION SPECIALIST
               </p>
