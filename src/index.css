@@ -37,6 +37,15 @@
     background-size: 20px 20px;
   }
 
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .btn {
     @apply inline-flex items-center justify-center gap-2 border px-6 py-3.5 text-sm font-semibold transition duration-150;
   }
@@ -48,6 +57,21 @@
   .btn-secondary {
     @apply btn border-ink bg-white text-ink hover:-translate-y-0.5 hover:bg-canvas active:translate-y-0;
   }
+}
+
+@keyframes drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer-enter {
+  animation: drawer-enter 220ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

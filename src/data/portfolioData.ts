@@ -159,3 +159,699 @@ export const contact = {
   ctaLabel: 'Book a Discovery Call',
   note: 'Reply within one business day.',
 }
+
+export type StepType = 'trigger' | 'action' | 'ai' | 'human' | 'data'
+
+export interface DiagramStep {
+  label: string
+  type: StepType
+}
+
+export interface Workflow {
+  id: string
+  name: string
+  summary: string
+  steps: DiagramStep[]
+}
+
+export type ProjectTier = 'Low' | 'Medium' | 'Medium-High' | 'High' | 'Highest'
+
+export interface Project {
+  id: string
+  number: string
+  name: string
+  demo?: string
+  tier: ProjectTier
+  tierNote: string
+  filters: string[]
+  stack: string[]
+  summary: string
+  benchmark: string
+  problem: string
+  howItWorks: { title: string; detail: string }[]
+  guardrails: string[]
+  overview: DiagramStep[]
+  workflows: Workflow[]
+}
+
+export const projectFilters = ['All', 'n8n', 'Make.com', 'Zapier', 'Customer Ops', 'Back-Office'] as const
+
+export const benchmarkDisclaimer =
+  'Modeled scope benchmark — a sandbox-tested estimate, not a measured live-production metric.'
+
+export const projects: Project[] = [
+  {
+    id: 'facebook-chat-agent',
+    number: '01',
+    name: 'Facebook Page Chat Agent',
+    tier: 'Low',
+    tierNote: '1 workflow, 2 branches',
+    filters: ['n8n', 'Customer Ops'],
+    stack: ['n8n', 'Messenger', 'Google Docs', 'Gemini'],
+    summary:
+      'Validates webhook authenticity, filters non-text events, pulls FAQ and policy from one Google Doc, and replies instantly in Messenger.',
+    benchmark: 'Sub-5-second 24/7 response; zero workflow rebuilds when updating FAQs.',
+    problem:
+      'A busy page inbox fills with the same pricing, lead-time and policy questions. Staff answer them all day, and reply speed drops after hours.',
+    howItWorks: [
+      {
+        title: 'Webhook check',
+        detail:
+          'Facebook sends each message event to an n8n webhook. The workflow verifies the signature before it reads the payload.',
+      },
+      {
+        title: 'Filter the noise',
+        detail:
+          'Attachments, reactions and other non-text events exit the run. The reply path stays short and predictable.',
+      },
+      {
+        title: 'Pull the answer source',
+        detail:
+          'The run loads the current FAQ and policy text from a single Google Doc. Staff update the doc, not the workflow.',
+      },
+      {
+        title: 'Draft inside the rules',
+        detail:
+          'Gemini answers only from that source, in the page voice, and returns a short reply with no free-form policy claims.',
+      },
+      {
+        title: 'Reply in Messenger',
+        detail:
+          'n8n sends the reply back in the same run. Unmatched questions take the fallback branch to a human inbox.',
+      },
+    ],
+    guardrails: [
+      'Signature verification rejects forged webhook calls.',
+      'Only FAQ and policy content is in scope. Off-topic questions get a polite hand-off.',
+      'Unknown intents take branch B, which notifies a human instead of guessing.',
+      'Google Docs remains the single source, so a policy change needs no workflow rebuild.',
+    ],
+    overview: [
+      { label: 'Messenger event', type: 'trigger' },
+      { label: 'Verify signature', type: 'action' },
+      { label: 'Text-only filter', type: 'action' },
+      { label: 'Google Docs FAQ', type: 'data' },
+      { label: 'Gemini reply', type: 'ai' },
+      { label: 'Send in Messenger', type: 'action' },
+    ],
+    workflows: [
+      {
+        id: 'faq-reply',
+        name: 'FAQ Reply Workflow',
+        summary:
+          'One webhook, one source document, two branches: answer from the FAQ, or hand off to a person.',
+        steps: [
+          { label: 'Messenger webhook', type: 'trigger' },
+          { label: 'Verify signature', type: 'action' },
+          { label: 'Filter text events', type: 'action' },
+          { label: 'Load Google Doc', type: 'data' },
+          { label: 'AI drafts from source', type: 'ai' },
+          { label: 'Reply or hand off', type: 'action' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ai-receptionist',
+    number: '02',
+    name: 'AI Receptionist (Voice Booking)',
+    tier: 'Medium',
+    tierNote: '5 tool-call workflows: GetSlots, BookSlots, UpdateSlots, CancelSlots, Call Results',
+    filters: ['n8n', 'Customer Ops'],
+    stack: ['n8n', 'Vapi', 'Google Calendar', 'Airtable'],
+    summary:
+      'Takes live phone calls, checks open slots, books, reschedules and cancels. It also looks up existing appointments and logs every call outcome.',
+    benchmark: 'Zero double-bookings via live calendar validation; handles concurrent calls outside staffed hours.',
+    problem:
+      'Calls arrive while staff serve customers, and no one answers after hours. Notes on reschedules and cancellations go missing, and two people can book the same slot.',
+    howItWorks: [
+      {
+        title: 'Answer the call',
+        detail: 'Vapi answers with the practice script, greets the caller and listens for the booking intent.',
+      },
+      {
+        title: 'Choose a tool',
+        detail:
+          'The agent maps the request to one of five n8n tool calls: GetSlots, BookSlots, UpdateSlots, CancelSlots or Call Results.',
+      },
+      {
+        title: 'Read the live calendar',
+        detail: 'Every slot check reads Google Calendar at call time. No cached list, no stale availability.',
+      },
+      {
+        title: 'Confirm before writing',
+        detail:
+          'The caller hears the service, date and time read back. Only then does n8n create, move or remove the event.',
+      },
+      {
+        title: 'Log the outcome',
+        detail:
+          'Call Results writes the summary, transcript link and disposition to Airtable, and flags anything that needs staff.',
+      },
+      {
+        title: 'Hand off edge cases',
+        detail: 'Urgent or unclear calls transfer to a person with the call context attached.',
+      },
+    ],
+    guardrails: [
+      'The slot is re-checked at write time, so a race between two calls cannot double-book.',
+      'The agent must read back service, date and time and hear a yes before it books.',
+      'Cancellations are matched against the Airtable record, not just the caller name.',
+      'Unclear, urgent or complaint calls transfer to staff with the transcript attached.',
+    ],
+    overview: [
+      { label: 'Inbound call', type: 'trigger' },
+      { label: 'Vapi voice agent', type: 'ai' },
+      { label: 'n8n tool call', type: 'action' },
+      { label: 'Google Calendar', type: 'data' },
+      { label: 'Airtable log', type: 'data' },
+      { label: 'Staff hand-off', type: 'human' },
+    ],
+    workflows: [
+      {
+        id: 'get-slots',
+        name: 'GetSlots',
+        summary: 'Reads the live calendar and offers only slots that are truly open.',
+        steps: [
+          { label: 'Booking intent', type: 'trigger' },
+          { label: 'Vapi tool call', type: 'action' },
+          { label: 'Read Google Calendar', type: 'data' },
+          { label: 'Filter open slots', type: 'action' },
+          { label: 'Agent offers options', type: 'ai' },
+        ],
+      },
+      {
+        id: 'book-slots',
+        name: 'BookSlots',
+        summary: 'Re-checks availability, creates the event and records the caller.',
+        steps: [
+          { label: 'Caller picks a slot', type: 'trigger' },
+          { label: 'Re-read the slot', type: 'data' },
+          { label: 'Create calendar event', type: 'action' },
+          { label: 'Read-back confirmation', type: 'ai' },
+          { label: 'Write Airtable record', type: 'data' },
+        ],
+      },
+      {
+        id: 'update-slots',
+        name: 'UpdateSlots',
+        summary: 'Moves an appointment without leaving the old slot blocked.',
+        steps: [
+          { label: 'Change request', type: 'trigger' },
+          { label: 'Find existing event', type: 'data' },
+          { label: 'Release old slot', type: 'action' },
+          { label: 'Book new slot', type: 'action' },
+          { label: 'Confirm and log', type: 'data' },
+        ],
+      },
+      {
+        id: 'cancel-slots',
+        name: 'CancelSlots',
+        summary: 'Matches the booking, frees the calendar and logs the reason.',
+        steps: [
+          { label: 'Cancellation intent', type: 'trigger' },
+          { label: 'Match Airtable record', type: 'data' },
+          { label: 'Remove calendar event', type: 'action' },
+          { label: 'Release the slot', type: 'action' },
+          { label: 'Log cancellation', type: 'data' },
+        ],
+      },
+      {
+        id: 'call-results',
+        name: 'Call Results',
+        summary: 'Saves every outcome and routes the exceptions to staff.',
+        steps: [
+          { label: 'Call ends', type: 'trigger' },
+          { label: 'Summary + transcript', type: 'ai' },
+          { label: 'Classify outcome', type: 'action' },
+          { label: 'Write Airtable record', type: 'data' },
+          { label: 'Flag staff follow-up', type: 'human' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'hr-screening',
+    number: '03',
+    name: 'HR Evaluation & Screening Assistant',
+    tier: 'Medium',
+    tierNote: '3 workflows',
+    filters: ['n8n', 'Back-Office'],
+    stack: ['n8n', 'Airtable', 'Gmail', 'Google Calendar', 'Gemini', 'OpenAI', 'Claude'],
+    summary:
+      'Parses resumes, scores fit, emails tailored questionnaires to shortlisted candidates, schedules interviews and generates screening questions.',
+    benchmark: '100% standardized first-pass scoring; recruiter review reserved for shortlisted candidates, humans keep final hiring control.',
+    problem:
+      'Every resume gets a different first read, depending on who opens it and when. Strong candidates wait days for a reply, and interview notes sit in separate inboxes.',
+    howItWorks: [
+      {
+        title: 'Parse the resume',
+        detail: 'A new application becomes structured fields: role history, skills, tools and years of experience.',
+      },
+      {
+        title: 'Score against one rubric',
+        detail:
+          'The AI scores fit on the same fixed rubric for every candidate and writes the score with short evidence notes.',
+      },
+      {
+        title: 'Shortlist, never reject',
+        detail:
+          'Candidates above the line go to Airtable for recruiter review. No automated rejection is sent.',
+      },
+      {
+        title: 'Send the questionnaire',
+        detail: 'Gmail sends a role-specific questionnaire to shortlisted candidates and tracks the reply.',
+      },
+      {
+        title: 'Book the interview',
+        detail: 'A reply triggers a slot offer, and a confirmed time becomes a Google Calendar invite.',
+      },
+      {
+        title: 'Prepare the questions',
+        detail:
+          'The recruiter gets a draft set of screening questions built from the resume and score, ready to edit.',
+      },
+    ],
+    guardrails: [
+      'One scoring rubric for every candidate, with evidence notes kept for review.',
+      'The system never sends a rejection. A person makes every hiring decision.',
+      'Candidate data stays in Airtable. Chat models receive only the fields needed to score.',
+      'Draft questions and scores are editable, and the recruiter sees the source text.',
+    ],
+    overview: [
+      { label: 'New resume', type: 'trigger' },
+      { label: 'Parse fields', type: 'action' },
+      { label: 'Rubric scoring', type: 'ai' },
+      { label: 'Airtable shortlist', type: 'data' },
+      { label: 'Questionnaire + invite', type: 'action' },
+      { label: 'Recruiter decision', type: 'human' },
+    ],
+    workflows: [
+      {
+        id: 'resume-scoring',
+        name: 'Resume Scoring',
+        summary: 'Parses each application and applies the same rubric to every candidate.',
+        steps: [
+          { label: 'Application arrives', type: 'trigger' },
+          { label: 'Parse to fields', type: 'action' },
+          { label: 'Score against rubric', type: 'ai' },
+          { label: 'Write score + notes', type: 'data' },
+          { label: 'Shortlist or archive', type: 'action' },
+        ],
+      },
+      {
+        id: 'questionnaire-scheduling',
+        name: 'Questionnaire & Scheduling',
+        summary: 'Sends the tailored questionnaire, then books the interview after a reply.',
+        steps: [
+          { label: 'Shortlist trigger', type: 'trigger' },
+          { label: 'Draft tailored questions', type: 'ai' },
+          { label: 'Send via Gmail', type: 'action' },
+          { label: 'Track the reply', type: 'action' },
+          { label: 'Offer interview slots', type: 'action' },
+          { label: 'Create calendar invite', type: 'action' },
+        ],
+      },
+      {
+        id: 'screening-questions',
+        name: 'Screening Question Generation',
+        summary: 'Builds a draft question set from the resume and the score evidence.',
+        steps: [
+          { label: 'Recruiter selects', type: 'human' },
+          { label: 'Pull resume + score', type: 'data' },
+          { label: 'Generate questions', type: 'ai' },
+          { label: 'Recruiter edits', type: 'human' },
+          { label: 'Save to Airtable', type: 'data' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'invoice-quickbooks',
+    number: '04',
+    name: 'Invoice-to-QuickBooks Automation',
+    tier: 'Medium-High',
+    tierNote: '2 Zaps, 14-step processor',
+    filters: ['Zapier', 'Back-Office'],
+    stack: ['Zapier', 'Gmail', 'Google Drive', 'Gemini', 'QuickBooks', 'Google Sheets', 'Slack'],
+    summary:
+      'Captures PDF invoices from email or Drive, extracts line items and tax with a confidence score, creates bills above the threshold, flags weak reads to Slack and logs every run.',
+    benchmark: 'Under 60 seconds per invoice; eliminates duplicate vendor creation; blocks low-confidence reads from corrupting the ledger.',
+    problem:
+      'Invoice PDFs arrive from many vendors in many layouts. Keying them by hand is slow, and one mistyped amount or duplicate vendor corrupts the books for weeks.',
+    howItWorks: [
+      {
+        title: 'Catch every invoice',
+        detail: 'One Zap watches a Gmail label, the other watches a Drive folder. Both send the file to one processor.',
+      },
+      {
+        title: 'Extract with a score',
+        detail:
+          'Gemini reads the PDF into structured line items, tax and totals, and returns a confidence score for the read.',
+      },
+      {
+        title: 'Validate the shape',
+        detail: 'A schema check confirms amounts, dates, currency and vendor fields before any write is allowed.',
+      },
+      {
+        title: 'Gate on confidence',
+        detail:
+          'At 80% or more, the processor creates the bill. Below 80%, it stops, posts to Slack and leaves the ledger untouched.',
+      },
+      {
+        title: 'Protect the vendor list',
+        detail: 'A lookup matches the existing QuickBooks vendor before creation, so near-duplicate vendors do not multiply.',
+      },
+      {
+        title: 'Leave a trail',
+        detail:
+          'Every run writes a Sheets row with the score, decision and source file link, and slack sends a short summary.',
+      },
+    ],
+    guardrails: [
+      'No QuickBooks write below 80% confidence. The item waits for a person.',
+      'Schema validation runs before the bill, so missing or impossible values stop the run.',
+      'Vendor lookup happens before create, which blocks duplicate vendor records.',
+      'The source PDF stays attached and linked in Sheets, so any bill can be traced back.',
+    ],
+    overview: [
+      { label: 'Email or Drive PDF', type: 'trigger' },
+      { label: 'Zap intake', type: 'action' },
+      { label: 'Gemini extraction', type: 'ai' },
+      { label: 'Confidence gate', type: 'action' },
+      { label: 'QuickBooks bill', type: 'action' },
+      { label: 'Sheets + Slack', type: 'data' },
+    ],
+    workflows: [
+      {
+        id: 'email-intake',
+        name: 'Zap 1 — Email Intake',
+        summary: 'Finds invoice PDFs in the shared inbox and hands them to the processor.',
+        steps: [
+          { label: 'Gmail filter match', type: 'trigger' },
+          { label: 'Find PDF attachment', type: 'action' },
+          { label: 'Upload to Drive', type: 'action' },
+          { label: 'Trigger processor', type: 'action' },
+          { label: 'Mark email processed', type: 'action' },
+        ],
+      },
+      {
+        id: 'drive-intake',
+        name: 'Zap 2 — Drive Intake',
+        summary: 'Watches a shared vendor folder for PDFs that arrive outside email.',
+        steps: [
+          { label: 'New PDF in folder', type: 'trigger' },
+          { label: 'Skip duplicates', type: 'action' },
+          { label: 'Filter invoice naming', type: 'action' },
+          { label: 'Trigger processor', type: 'action' },
+          { label: 'Write receipt row', type: 'data' },
+        ],
+      },
+      {
+        id: 'invoice-processor',
+        name: '14-Step Processor',
+        summary:
+          'The guarded core: read, validate, score, match the vendor, then write or flag. No step can skip the gate.',
+        steps: [
+          { label: 'Fetch file reference', type: 'trigger' },
+          { label: 'Download PDF', type: 'action' },
+          { label: 'Text extraction', type: 'action' },
+          { label: 'Gemini line-item parse', type: 'ai' },
+          { label: 'Schema validation', type: 'action' },
+          { label: 'Confidence score', type: 'ai' },
+          { label: 'Vendor match', type: 'data' },
+          { label: 'Duplicate bill check', type: 'action' },
+          { label: '80% confidence gate', type: 'action' },
+          { label: 'Create QuickBooks bill', type: 'action' },
+          { label: 'Attach source PDF', type: 'action' },
+          { label: 'Slack flag if weak', type: 'human' },
+          { label: 'Sheets audit row', type: 'data' },
+          { label: 'Slack run summary', type: 'action' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'lumina-crafts',
+    number: '05',
+    name: 'Custom Order Processing System',
+    demo: 'Demo: Lumina Crafts',
+    tier: 'High',
+    tierNote: '12 event-driven scenarios',
+    filters: ['Make.com', 'Customer Ops', 'Back-Office'],
+    stack: [
+      'Make.com',
+      'Google Forms',
+      'Apps Script',
+      'Google Sheets',
+      'Square',
+      'EasyPost',
+      'HubSpot',
+      'Trello',
+      'Gmail',
+      'Slack',
+      'Make AI Toolkit',
+    ],
+    summary:
+      'Runs the order lifecycle: form intake, Square deposit links, craftsman queue assignment, multi-parcel shipping, proactive tracking emails, rule-based refunds, daily archiving and HubSpot contact sync.',
+    benchmark:
+      'Eliminates manual status handoffs across 12 stages; enforces uniform refund and cancellation rules; routes bulk and mid-craft exceptions to Slack.',
+    problem:
+      'Custom orders move through many hands. Status lives in someone’s memory, deposits are checked by hand, and a mid-build change quietly breaks the ship date.',
+    howItWorks: [
+      {
+        title: 'Take the order',
+        detail:
+          'A Google Form captures the brief. Apps Script validates it, writes the order row and creates the Trello card for the queue.',
+      },
+      {
+        title: 'Collect the deposit',
+        detail: 'Make.com creates a Square deposit link, watches for payment and records the deposit state on the order.',
+      },
+      {
+        title: 'Track the build',
+        detail:
+          'Trello lists and cards hold one status per order, so the team sees every job and its stage in one board.',
+      },
+      {
+        title: 'Price the shipping',
+        detail:
+          'EasyPost returns rates for each parcel. Multi-parcel orders get labels and tracking numbers in one pass.',
+      },
+      {
+        title: 'Send the updates',
+        detail: 'Gmail sends the confirmation, tracking and status notes without anyone copying details by hand.',
+      },
+      {
+        title: 'Apply the rules',
+        detail:
+          'Refunds and cancellations follow one rule table. Bulk or mid-craft exceptions post to Slack for a decision.',
+      },
+      {
+        title: 'Close the loop',
+        detail:
+          'A daily run archives finished orders, syncs contacts to HubSpot and posts the day summary in Slack.',
+      },
+    ],
+    guardrails: [
+      'One refund and cancellation rule table decides every case, so two customers get the same answer.',
+      'Bulk orders and mid-craft changes never auto-approve. They go to Slack with the order context.',
+      'Shipping rates come from EasyPost per parcel, and the label count must match the parcel count.',
+      'Every status change writes to Sheets and Trello, so the board and the record cannot drift apart.',
+    ],
+    overview: [
+      { label: 'Google Form order', type: 'trigger' },
+      { label: 'Validate + record', type: 'action' },
+      { label: 'Square deposit', type: 'action' },
+      { label: 'Trello build queue', type: 'data' },
+      { label: 'EasyPost labels', type: 'action' },
+      { label: 'HubSpot + Slack', type: 'data' },
+    ],
+    workflows: [
+      {
+        id: 'order-intake',
+        name: 'Order Intake',
+        summary: 'Turns a submitted brief into a validated order, a queue card and a CRM contact.',
+        steps: [
+          { label: 'Form submitted', type: 'trigger' },
+          { label: 'Apps Script validation', type: 'action' },
+          { label: 'Create sheet record', type: 'data' },
+          { label: 'Trello card + status', type: 'data' },
+          { label: 'HubSpot contact sync', type: 'action' },
+          { label: 'Confirmation Gmail', type: 'action' },
+        ],
+      },
+      {
+        id: 'deposit-payment',
+        name: 'Deposit & Payment',
+        summary: 'Sends the Square deposit link and moves the order when money clears.',
+        steps: [
+          { label: 'Order accepted', type: 'trigger' },
+          { label: 'Create Square link', type: 'action' },
+          { label: 'Record deposit state', type: 'data' },
+          { label: 'Trello moves to Paid', type: 'action' },
+          { label: 'Reminder if unpaid', type: 'action' },
+        ],
+      },
+      {
+        id: 'production-queue',
+        name: 'Production Queue',
+        summary: 'Assigns the craftsman and keeps one visible status per order.',
+        steps: [
+          { label: 'Deposit cleared', type: 'trigger' },
+          { label: 'Assign craftsman', type: 'action' },
+          { label: 'Trello status update', type: 'data' },
+          { label: 'Mid-craft exception', type: 'human' },
+          { label: 'Customer status email', type: 'action' },
+        ],
+      },
+      {
+        id: 'shipping-tracking',
+        name: 'Shipping & Tracking',
+        summary: 'Prices each parcel, buys labels and emails tracking without a handoff.',
+        steps: [
+          { label: 'Order marked ready', type: 'trigger' },
+          { label: 'EasyPost rate lookup', type: 'action' },
+          { label: 'Multi-parcel labels', type: 'action' },
+          { label: 'Save tracking to sheet', type: 'data' },
+          { label: 'Tracking email', type: 'action' },
+        ],
+      },
+      {
+        id: 'refunds-exceptions',
+        name: 'Refunds & Exceptions',
+        summary: 'Applies the rule table and routes anything unusual to a person.',
+        steps: [
+          { label: 'Refund or cancel request', type: 'trigger' },
+          { label: 'Check rule table', type: 'action' },
+          { label: 'Approve or route to Slack', type: 'human' },
+          { label: 'Square refund', type: 'action' },
+          { label: 'Update Trello + sheet', type: 'data' },
+        ],
+      },
+      {
+        id: 'archive-crm',
+        name: 'Daily Archive & CRM Sync',
+        summary: 'Closes finished orders, syncs HubSpot and posts the daily summary.',
+        steps: [
+          { label: 'Daily schedule', type: 'trigger' },
+          { label: 'Archive closed orders', type: 'data' },
+          { label: 'HubSpot deal sync', type: 'action' },
+          { label: 'Slack day summary', type: 'action' },
+          { label: 'Clear working sheet', type: 'data' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'saltmarrow-triage',
+    number: '06',
+    name: 'Customer Support Triage Automation',
+    demo: 'Demo: Saltmarrow Chartworks',
+    tier: 'Highest',
+    tierNote: '3 workflows + vector RAG',
+    filters: ['n8n', 'Customer Ops'],
+    stack: [
+      'n8n',
+      'Gmail',
+      'Google Forms',
+      'Supabase Vector Search',
+      'Gemini',
+      'Google Sheets',
+      'Slack',
+    ],
+    summary:
+      'Merges email, form and follow-up inquiries, enforces an un-overridable safety floor, finds SOPs and past tickets by vector search, drafts HTML replies for review, caps follow-ups and archives every resolution.',
+    benchmark:
+      '100% human-reviewed outbound drafts; prevents infinite follow-up loops; builds a self-updating vector ticket archive.',
+    problem:
+      'Support requests arrive by email and form, with follow-ups buried in old threads. Urgent safety issues wait in the same queue as billing questions, and nothing is reused.',
+    howItWorks: [
+      {
+        title: 'Merge the channels',
+        detail:
+          'Gmail, Forms and follow-up replies become one ticket with a source trail, so nothing is answered twice.',
+      },
+      {
+        title: 'Raise the safety floor',
+        detail:
+          'A keyword and rule scan sets a minimum urgency. The model can raise it further but can never lower it.',
+      },
+      {
+        title: 'Search the memory',
+        detail:
+          'Supabase vector search finds the closest SOPs and past resolutions, and the draft must cite them.',
+      },
+      {
+        title: 'Draft, never send',
+        detail:
+          'Gemini writes an HTML reply in Gmail as a draft. A person reads, edits and sends it.',
+      },
+      {
+        title: 'Cap the follow-ups',
+        detail:
+          'The system stops at two rounds within 48 weekday hours, so no thread loops forever.',
+      },
+      {
+        title: 'Archive the resolution',
+        detail:
+          'Sent replies are audited into Supabase, which makes the next search better.',
+      },
+    ],
+    guardrails: [
+      'The urgency floor is set by rules, and no model output can override it downward.',
+      'Every outbound reply is a human-reviewed draft. The system never auto-sends.',
+      'Follow-ups stop after two rounds or 48 weekday hours, whichever comes first.',
+      'Drafts must draw on retrieved SOP or ticket text, and low-similarity cases go to a person.',
+    ],
+    overview: [
+      { label: 'Email + form inquiry', type: 'trigger' },
+      { label: 'Merge + dedupe', type: 'action' },
+      { label: 'Safety floor', type: 'human' },
+      { label: 'Supabase vector search', type: 'data' },
+      { label: 'Gemini HTML draft', type: 'ai' },
+      { label: 'Review + send + audit', type: 'human' },
+    ],
+    workflows: [
+      {
+        id: 'unified-intake',
+        name: 'Unified Inquiry Intake',
+        summary: 'Builds one ticket from every channel and raises the urgency floor by rule.',
+        steps: [
+          { label: 'Gmail + Form events', type: 'trigger' },
+          { label: 'Merge into one ticket', type: 'action' },
+          { label: 'Detect follow-up thread', type: 'action' },
+          { label: 'Safety keyword scan', type: 'action' },
+          { label: 'Set urgency floor', type: 'human' },
+          { label: 'Queue for draft', type: 'data' },
+        ],
+      },
+      {
+        id: 'rag-draft-review',
+        name: 'RAG Draft & Human Review',
+        summary: 'Finds SOPs and past tickets, then leaves an editable draft for a person.',
+        steps: [
+          { label: 'Ticket queued', type: 'trigger' },
+          { label: 'Vector search SOPs + tickets', type: 'data' },
+          { label: 'Gemini HTML draft', type: 'ai' },
+          { label: 'Draft in Gmail', type: 'action' },
+          { label: 'Human review + edit', type: 'human' },
+          { label: 'Send from Gmail', type: 'action' },
+        ],
+      },
+      {
+        id: 'followup-archive',
+        name: 'Follow-Up Cap & Archive',
+        summary: 'Stops runaway chase threads and grows the vector archive from sent work.',
+        steps: [
+          { label: 'Awaiting reply check', type: 'trigger' },
+          { label: 'Round count vs 2', type: 'action' },
+          { label: '48 weekday-hour timer', type: 'action' },
+          { label: 'Stop or draft follow-up', type: 'human' },
+          { label: 'Audit sent resolution', type: 'data' },
+          { label: 'Embed into Supabase', type: 'ai' },
+        ],
+      },
+    ],
+  },
+]
