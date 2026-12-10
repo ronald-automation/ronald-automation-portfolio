@@ -36,7 +36,7 @@ export const hero = {
   headline:
     "Your business doesn't need more tools. It needs the work you already do to run itself—accurately.",
   subheadline:
-    'Virtual Assistants are essential, but repetitive, compounding admin still invites human error and pulls founders away from revenue and key relationships. I combine deterministic automations with rule-bound AI agents to eliminate controllable mistakes—complete with human-in-the-loop approvals so edge cases never break your operations.',
+    'Every hour spent catching admin errors is an hour not spent growing the business. I combine deterministic automations with rule-bound AI agents to eliminate controllable mistakes—complete with human-in-the-loop approvals so edge cases never break your operations—so your time and attention go toward the relationships and revenue that actually move things forward.',
   primaryCta: { label: 'Book a Discovery Call', href: CALENDLY_URL },
   secondaryCta: { label: 'Explore 6 Automated Systems →', href: '#projects' },
   capabilityLabel: 'TOOLING',
@@ -185,7 +185,7 @@ export interface Service {
 export const services = {
   eyebrow: '03 / SERVICES',
   heading: 'Three Ways to Work Together',
-  lead: 'Start with a clear map, a single build, or a full operations system. Every model fixes the scope before the build starts, so there are no surprise changes.',
+  lead: 'Start with a clear map, a single build, or a full operations system — each one designed to scale as your needs grow, with no surprise changes to the scope you agreed to.',
   items: [
     {
       number: '01',
@@ -375,7 +375,7 @@ export const projects: Project[] = [
     filters: ['n8n', 'Customer Ops'],
     stack: ['n8n', 'Messenger', 'Google Docs', 'Gemini'],
     summary:
-      'Validates webhook authenticity, filters non-text events, pulls FAQ and policy from one Google Doc, and replies instantly in Messenger.',
+      'Validates webhook authenticity, filters non-text events, pulls FAQ and policy from one Google Doc, and replies instantly in Messenger — the same FAQ logic scales to new channels or a larger FAQ library without a rebuild.',
     benchmark: 'Sub-5-second 24/7 response; zero workflow rebuilds when updating FAQs.',
     problem:
       'A busy page inbox fills with the same pricing, lead-time and policy questions. Staff answer them all day, and reply speed drops after hours.',
@@ -428,7 +428,7 @@ export const projects: Project[] = [
     filters: ['n8n', 'Customer Ops'],
     stack: ['n8n', 'Vapi', 'Google Calendar', 'Airtable'],
     summary:
-      'Takes live phone calls, checks open slots, books, reschedules and cancels. It also looks up existing appointments and logs every call outcome.',
+      'Takes live phone calls, checks open slots, books, reschedules and cancels. It also looks up existing appointments and logs every call outcome — built to handle more lines and a busier calendar without changing the call flow.',
     benchmark: 'Zero double-bookings via live calendar validation; handles concurrent calls outside staffed hours.',
     problem:
       'Calls arrive while staff serve customers, and no one answers after hours. Notes on reschedules and cancellations go missing, and two people can book the same slot.',
@@ -482,7 +482,7 @@ export const projects: Project[] = [
     filters: ['n8n', 'Back-Office'],
     stack: ['n8n', 'Airtable', 'Gmail', 'Google Calendar', 'Gemini', 'OpenAI', 'Claude'],
     summary:
-      'Parses resumes, scores fit, emails tailored questionnaires to shortlisted candidates, schedules interviews and generates screening questions.',
+      'Parses resumes, scores fit, emails tailored questionnaires to shortlisted candidates, schedules interviews and generates screening questions — scales from a handful of applicants to high-volume hiring seasons without adding manual review steps.',
     benchmark: '100% standardized first-pass scoring; recruiter review reserved for shortlisted candidates, humans keep final hiring control.',
     problem:
       'Every resume gets a different first read, depending on who opens it and when. Strong candidates wait days for a reply, and interview notes sit in separate inboxes.',
@@ -535,7 +535,7 @@ export const projects: Project[] = [
     filters: ['Zapier', 'Back-Office'],
     stack: ['Zapier', 'Gmail', 'Google Drive', 'Gemini', 'QuickBooks', 'Google Sheets', 'Slack'],
     summary:
-      'Captures PDF invoices from email or Drive, extracts line items and tax with a confidence score, creates bills above the threshold, flags weak reads to Slack and logs every run.',
+      'Captures PDF invoices from email or Drive, extracts line items and tax with a confidence score, creates bills above the threshold, flags weak reads to Slack and logs every run — handles a growing vendor list and invoice volume without extra setup per vendor.',
     benchmark: 'Under 60 seconds per invoice; eliminates duplicate vendor creation; blocks low-confidence reads from corrupting the ledger.',
     problem:
       'Invoice PDFs arrive from many vendors in many layouts. Keying them by hand is slow, and one mistyped amount or duplicate vendor corrupts the books for weeks.',
@@ -610,7 +610,7 @@ export const projects: Project[] = [
       'Make AI Toolkit',
     ],
     summary:
-      'Runs the order lifecycle: form intake, Square deposit links, craftsman queue assignment, multi-parcel shipping, proactive tracking emails, rule-based refunds, daily archiving and HubSpot contact sync.',
+      'Runs the order lifecycle: form intake, Square deposit links, craftsman queue assignment, multi-parcel shipping, proactive tracking emails, rule-based refunds, daily archiving and HubSpot contact sync — built to absorb more craftsmen, more order types and higher volume without re-architecting the flow.',
     benchmark:
       'Eliminates manual status handoffs across 12 stages; enforces uniform refund and cancellation rules; routes bulk and mid-craft exceptions to Slack.',
     problem:
@@ -681,7 +681,7 @@ export const projects: Project[] = [
       'Slack',
     ],
     summary:
-      'Merges email, form and follow-up inquiries, enforces an un-overridable safety floor, finds SOPs and past tickets by vector search, drafts HTML replies for review, caps follow-ups and archives every resolution.',
+      'Merges email, form and follow-up inquiries, enforces an un-overridable safety floor, finds SOPs and past tickets by vector search, drafts HTML replies for review, caps follow-ups and archives every resolution — scales from a handful of tickets a day to high inbound volume, since the SOP search and vector archive grow with you.',
     benchmark:
       '100% human-reviewed outbound drafts; prevents infinite follow-up loops; builds a self-updating vector ticket archive.',
     problem:

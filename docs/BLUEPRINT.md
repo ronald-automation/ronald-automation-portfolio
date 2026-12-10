@@ -49,7 +49,7 @@ Hero (#hero), Approach (#approach), About (#about) and Contact (#contact) have n
 
 **Headline:** "Your business doesn't need more tools. It needs the work you already do to run itself—accurately."
 
-**Subheadline:** "Virtual Assistants are essential, but repetitive, compounding admin still invites human error and pulls founders away from revenue and key relationships. I combine deterministic automations with rule-bound AI agents to eliminate controllable mistakes—complete with human-in-the-loop approvals so edge cases never break your operations."
+**Subheadline:** "Every hour spent catching admin errors is an hour not spent growing the business. I combine deterministic automations with rule-bound AI agents to eliminate controllable mistakes—complete with human-in-the-loop approvals so edge cases never break your operations—so your time and attention go toward the relationships and revenue that actually move things forward."
 
 **Primary CTA:** Book a Discovery Call
 
@@ -92,31 +92,31 @@ Card order is fixed as above. Benchmarks are modeled, sandbox-tested estimates, 
 
 ### 1. Facebook Page Chat Agent
 
-- **What it does:** Validates webhook authenticity, filters non-text events, pulls FAQ and policy from one Google Doc, and replies instantly in Messenger.
+- **What it does:** Validates webhook authenticity, filters non-text events, pulls FAQ and policy from one Google Doc, and replies instantly in Messenger — the same FAQ logic scales to new channels or a larger FAQ library without a rebuild.
 - **Benchmark:** Sub-5-second 24/7 response; zero workflow rebuilds when updating FAQs.
 - **Scope (reference only, not shown on site):** 1 workflow with 2 branches (request validation, reply).
 
 ### 2. AI Receptionist (Voice Booking)
 
-- **What it does:** Live phone calls: checks slots, books, reschedules, cancels, looks up existing appointments, and logs outcomes.
+- **What it does:** Live phone calls: checks slots, books, reschedules, cancels, looks up existing appointments, and logs outcomes — built to handle more lines and a busier calendar without changing the call flow.
 - **Benchmark:** Zero double-bookings via live calendar validation; handles concurrent calls outside staffed hours. Keep the qualified wording, never plain "24/7".
 - **Scope (reference only):** 5 tool-call workflows: GetSlots, BookSlots, UpdateSlots, CancelSlots, Call Results.
 
 ### 3. HR Evaluation and Screening Assistant
 
-- **What it does:** Parses resumes, scores fit, emails tailored questionnaires to shortlisted candidates, schedules interviews, and generates screening questions.
+- **What it does:** Parses resumes, scores fit, emails tailored questionnaires to shortlisted candidates, schedules interviews, and generates screening questions — scales from a handful of applicants to high-volume hiring seasons without adding manual review steps.
 - **Benchmark:** 100% standardized first-pass scoring; recruiter review reserved for shortlisted candidates, humans keep final hiring control.
 - **Scope (reference only):** 3 workflows. Interview scheduling and screening-question generation share Workflow 3.
 
 ### 4. Invoice-to-QuickBooks Automation
 
-- **What it does:** Captures PDF invoices from email and Drive, extracts line items and tax with a confidence score, auto-creates bills at 80% confidence or higher, flags uncertain reads to Slack, and logs to Sheets.
+- **What it does:** Captures PDF invoices from email and Drive, extracts line items and tax with a confidence score, auto-creates bills at 80% confidence or higher, flags uncertain reads to Slack, and logs to Sheets — handles a growing vendor list and invoice volume without extra setup per vendor.
 - **Benchmark:** Under 60 seconds per invoice; eliminates duplicate vendor creation; blocks low-confidence reads from corrupting the ledger.
 - **Scope (reference only):** 2 Zaps (14-step processor).
 
 ### 5. Custom Order Processing System (Demo: Lumina Crafts)
 
-- **What it does:** Order lifecycle: form intake, Square deposit links, craftsman queue assignment, multi-parcel EasyPost shipping calculation, proactive tracking emails, rule-based refunds and cancellations, and daily archiving.
+- **What it does:** Order lifecycle: form intake, Square deposit links, craftsman queue assignment, multi-parcel EasyPost shipping calculation, proactive tracking emails, rule-based refunds and cancellations, and daily archiving — built to absorb more craftsmen, more order types and higher volume without re-architecting the flow.
 - **Trello:** one board with a list per order status, and a card per order, so every staff member can see which craftsman is assigned to which order and what to track.
 - **HubSpot:** contact sync (customer added or updated on each order; updated again on shipping-detail changes).
 - **Benchmark:** Eliminates manual status handoffs across 12 stages; enforces uniform refund and cancellation rules; routes bulk and mid-craft exceptions to Slack.
@@ -124,7 +124,7 @@ Card order is fixed as above. Benchmarks are modeled, sandbox-tested estimates, 
 
 ### 6. Customer Support Triage Automation (Demo: Saltmarrow Chartworks)
 
-- **What it does:** Merges email, form and follow-up inquiries; enforces an unoverridable safety urgency floor; searches SOPs and past tickets via vector similarity; drafts HTML Gmail replies (never auto-sent); caps follow-ups at 2 rounds per 48 hours (weekdays only); audits sent resolutions into Supabase.
+- **What it does:** Merges email, form and follow-up inquiries; enforces an unoverridable safety urgency floor; searches SOPs and past tickets via vector similarity; drafts HTML Gmail replies (never auto-sent); caps follow-ups at 2 rounds per 48 hours (weekdays only); audits sent resolutions into Supabase — scales from a handful of tickets a day to high inbound volume, since the SOP search and vector archive grow with you.
 - **Benchmark:** 100% human-reviewed outbound drafts; prevents infinite follow-up loops; builds a self-updating vector ticket archive.
 - **Scope (reference only):** 3 workflows plus vector RAG.
 

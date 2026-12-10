@@ -33,8 +33,9 @@ export function ProjectsSection() {
         </h2>
 
         <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink/70">
-          Six builds, from a single FAQ agent to a guarded twelve-scenario order system. Open a card
-          to inspect the architecture, the guardrails and the modeled scope.
+          Six builds, from a single-page FAQ agent to a guarded twelve-scenario order system — each
+          one built to scale with you as volume and complexity grow. Open a card to inspect the
+          architecture, the guardrails and the modeled scope.
         </p>
 
         <div className="mt-9 flex flex-wrap gap-2" role="group" aria-label="Filter systems">

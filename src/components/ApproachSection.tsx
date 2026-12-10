@@ -13,14 +13,16 @@ export function ApproachSection() {
       <div className="shell py-16 md:py-24">
         <p className="mono-label text-ink/45">{approach.eyebrow}</p>
 
-        <h2
-          id="approach-heading"
-          className="mt-4 max-w-3xl text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
-        >
-          {approach.heading}
-        </h2>
+        <div className="mt-4 grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-16">
+          <h2
+            id="approach-heading"
+            className="max-w-3xl text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
+          >
+            {approach.heading}
+          </h2>
 
-        <p className="mt-5 max-w-3xl text-base leading-[1.7] text-ink/70">{approach.lead}</p>
+          <p className="max-w-2xl text-base leading-[1.7] text-ink/70">{approach.lead}</p>
+        </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3 md:gap-4">
           {columnOrder.map((key) => {

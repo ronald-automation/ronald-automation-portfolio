@@ -36,7 +36,7 @@ export function ServicesSection() {
                 <h3 className="text-[17px] font-bold leading-snug text-ink">{service.title}</h3>
                 <p className="mt-3 text-[13.5px] leading-[1.65] text-ink/70">{service.summary}</p>
 
-                <ul className="mt-5 flex flex-col gap-2 border-t border-grid pt-4">
+                <ul className="mb-6 mt-5 flex flex-col gap-2 border-t border-grid pt-4">
                   {service.includes.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-[13px] text-ink/80">
                       <span className="mt-[7px] h-1.5 w-1.5 shrink-0 bg-ember" aria-hidden="true" />
@@ -49,7 +49,7 @@ export function ServicesSection() {
                   href={service.ctaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary mt-6 w-full py-3 text-[13px]"
+                  className="btn-secondary mt-auto w-full py-3 text-[13px]"
                 >
                   {service.ctaLabel} →
                   <span className="sr-only"> (opens in a new tab)</span>
