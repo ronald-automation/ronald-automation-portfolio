@@ -52,8 +52,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={site.bookingHref} className="btn-primary hidden px-5 py-3 text-[13px] md:inline-flex">
+          <a
+            href={site.bookingHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary hidden px-5 py-3 text-[13px] md:inline-flex"
+          >
             Book a Discovery Call
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           <button
             type="button"
@@ -102,10 +108,13 @@ export function Header() {
             ))}
             <a
               href={site.bookingHref}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setIsMenuOpen(false)}
               className="btn-primary mt-4 w-full"
             >
               Book a Discovery Call
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </nav>
         </div>

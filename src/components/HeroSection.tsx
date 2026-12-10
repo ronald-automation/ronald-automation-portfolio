@@ -27,8 +27,14 @@ export function HeroSection() {
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <a href={hero.primaryCta.href} className="btn-primary">
+              <a
+                href={hero.primaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
                 {hero.primaryCta.label}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
               <a href={hero.secondaryCta.href} className="btn-secondary">
                 {hero.secondaryCta.label}

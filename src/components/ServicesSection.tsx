@@ -48,10 +48,11 @@ export function ServicesSection() {
                 <a
                   href={service.ctaHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="btn-secondary mt-6 w-full py-3 text-[13px]"
                 >
                   {service.ctaLabel} →
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
             </article>
