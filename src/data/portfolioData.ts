@@ -328,19 +328,18 @@ export const faq = {
   ] as FaqItem[],
 }
 
-export type StepType = 'trigger' | 'action' | 'ai' | 'human' | 'data'
-
-export interface DiagramStep {
+export interface ProjectImage {
+  src: string
   label: string
-  type: StepType
 }
 
-export interface Workflow {
-  id: string
-  name: string
-  summary: string
-  steps: DiagramStep[]
-}
+type ImagePage = [page: number, label: string]
+
+export const projectImages = (slug: string, pages: ImagePage[]): ProjectImage[] =>
+  pages.map(([page, label]) => ({
+    src: `/images/projects/${slug}_page-${String(page).padStart(4, '0')}.jpg`,
+    label,
+  }))
 
 export type ProjectTier = 'Low' | 'Medium' | 'Medium-High' | 'High' | 'Highest'
 
@@ -353,13 +352,12 @@ export interface Project {
   tierNote: string
   filters: string[]
   stack: string[]
+  images: ProjectImage[]
   summary: string
   benchmark: string
   problem: string
   howItWorks: { title: string; detail: string }[]
   guardrails: string[]
-  overview: DiagramStep[]
-  workflows: Workflow[]
 }
 
 export const projectFilters = ['All', 'n8n', 'Make.com', 'Zapier', 'Customer Ops', 'Back-Office'] as const
@@ -370,6 +368,12 @@ export const benchmarkDisclaimer =
 export const projects: Project[] = [
   {
     id: 'facebook-chat-agent',
+    images: projectImages('1-facebook-page-chat-agent', [
+      [1, 'Overview'],
+      [2, 'Full Workflow'],
+      [3, 'Validating the Request'],
+      [4, 'Replying to the Customer'],
+    ]),
     number: '01',
     name: 'Facebook Page Chat Agent',
     tier: 'Low',
@@ -414,33 +418,17 @@ export const projects: Project[] = [
       'Unknown intents take branch B, which notifies a human instead of guessing.',
       'Google Docs remains the single source, so a policy change needs no workflow rebuild.',
     ],
-    overview: [
-      { label: 'Messenger event', type: 'trigger' },
-      { label: 'Verify signature', type: 'action' },
-      { label: 'Text-only filter', type: 'action' },
-      { label: 'Google Docs FAQ', type: 'data' },
-      { label: 'Gemini reply', type: 'ai' },
-      { label: 'Send in Messenger', type: 'action' },
-    ],
-    workflows: [
-      {
-        id: 'faq-reply',
-        name: 'FAQ Reply Workflow',
-        summary:
-          'One webhook, one source document, two branches: answer from the FAQ, or hand off to a person.',
-        steps: [
-          { label: 'Messenger webhook', type: 'trigger' },
-          { label: 'Verify signature', type: 'action' },
-          { label: 'Filter text events', type: 'action' },
-          { label: 'Load Google Doc', type: 'data' },
-          { label: 'AI drafts from source', type: 'ai' },
-          { label: 'Reply or hand off', type: 'action' },
-        ],
-      },
-    ],
   },
   {
     id: 'ai-receptionist',
+    images: projectImages('2-ai-receptionist-voice-booking', [
+      [1, 'Overview'],
+      [2, 'Checking Availability'],
+      [3, 'Confirming the Booking'],
+      [4, 'Rescheduling'],
+      [5, 'Canceling'],
+      [6, 'Call Results'],
+    ]),
     number: '02',
     name: 'AI Receptionist (Voice Booking)',
     tier: 'Medium',
@@ -487,79 +475,16 @@ export const projects: Project[] = [
       'Cancellations are matched against the Airtable record, not just the caller name.',
       'Unclear, urgent or complaint calls transfer to staff with the transcript attached.',
     ],
-    overview: [
-      { label: 'Inbound call', type: 'trigger' },
-      { label: 'Vapi voice agent', type: 'ai' },
-      { label: 'n8n tool call', type: 'action' },
-      { label: 'Google Calendar', type: 'data' },
-      { label: 'Airtable log', type: 'data' },
-      { label: 'Staff hand-off', type: 'human' },
-    ],
-    workflows: [
-      {
-        id: 'get-slots',
-        name: 'GetSlots',
-        summary: 'Reads the live calendar and offers only slots that are truly open.',
-        steps: [
-          { label: 'Booking intent', type: 'trigger' },
-          { label: 'Vapi tool call', type: 'action' },
-          { label: 'Read Google Calendar', type: 'data' },
-          { label: 'Filter open slots', type: 'action' },
-          { label: 'Agent offers options', type: 'ai' },
-        ],
-      },
-      {
-        id: 'book-slots',
-        name: 'BookSlots',
-        summary: 'Re-checks availability, creates the event and records the caller.',
-        steps: [
-          { label: 'Caller picks a slot', type: 'trigger' },
-          { label: 'Re-read the slot', type: 'data' },
-          { label: 'Create calendar event', type: 'action' },
-          { label: 'Read-back confirmation', type: 'ai' },
-          { label: 'Write Airtable record', type: 'data' },
-        ],
-      },
-      {
-        id: 'update-slots',
-        name: 'UpdateSlots',
-        summary: 'Moves an appointment without leaving the old slot blocked.',
-        steps: [
-          { label: 'Change request', type: 'trigger' },
-          { label: 'Find existing event', type: 'data' },
-          { label: 'Release old slot', type: 'action' },
-          { label: 'Book new slot', type: 'action' },
-          { label: 'Confirm and log', type: 'data' },
-        ],
-      },
-      {
-        id: 'cancel-slots',
-        name: 'CancelSlots',
-        summary: 'Matches the booking, frees the calendar and logs the reason.',
-        steps: [
-          { label: 'Cancellation intent', type: 'trigger' },
-          { label: 'Match Airtable record', type: 'data' },
-          { label: 'Remove calendar event', type: 'action' },
-          { label: 'Release the slot', type: 'action' },
-          { label: 'Log cancellation', type: 'data' },
-        ],
-      },
-      {
-        id: 'call-results',
-        name: 'Call Results',
-        summary: 'Saves every outcome and routes the exceptions to staff.',
-        steps: [
-          { label: 'Call ends', type: 'trigger' },
-          { label: 'Summary + transcript', type: 'ai' },
-          { label: 'Classify outcome', type: 'action' },
-          { label: 'Write Airtable record', type: 'data' },
-          { label: 'Flag staff follow-up', type: 'human' },
-        ],
-      },
-    ],
   },
   {
     id: 'hr-screening',
+    images: projectImages('3-hr-evaluation-screening-assistant', [
+      [1, 'Overview'],
+      [2, 'Full Workflow'],
+      [3, 'Receiving & Scoring'],
+      [4, 'Building the Questionnaire'],
+      [5, 'Screening & Booking'],
+    ]),
     number: '03',
     name: 'HR Evaluation & Screening Assistant',
     tier: 'Medium',
@@ -606,56 +531,15 @@ export const projects: Project[] = [
       'Candidate data stays in Airtable. Chat models receive only the fields needed to score.',
       'Draft questions and scores are editable, and the recruiter sees the source text.',
     ],
-    overview: [
-      { label: 'New resume', type: 'trigger' },
-      { label: 'Parse fields', type: 'action' },
-      { label: 'Rubric scoring', type: 'ai' },
-      { label: 'Airtable shortlist', type: 'data' },
-      { label: 'Questionnaire + invite', type: 'action' },
-      { label: 'Recruiter decision', type: 'human' },
-    ],
-    workflows: [
-      {
-        id: 'resume-scoring',
-        name: 'Resume Scoring',
-        summary: 'Parses each application and applies the same rubric to every candidate.',
-        steps: [
-          { label: 'Application arrives', type: 'trigger' },
-          { label: 'Parse to fields', type: 'action' },
-          { label: 'Score against rubric', type: 'ai' },
-          { label: 'Write score + notes', type: 'data' },
-          { label: 'Shortlist or archive', type: 'action' },
-        ],
-      },
-      {
-        id: 'questionnaire-scheduling',
-        name: 'Questionnaire & Scheduling',
-        summary: 'Sends the tailored questionnaire, then books the interview after a reply.',
-        steps: [
-          { label: 'Shortlist trigger', type: 'trigger' },
-          { label: 'Draft tailored questions', type: 'ai' },
-          { label: 'Send via Gmail', type: 'action' },
-          { label: 'Track the reply', type: 'action' },
-          { label: 'Offer interview slots', type: 'action' },
-          { label: 'Create calendar invite', type: 'action' },
-        ],
-      },
-      {
-        id: 'screening-questions',
-        name: 'Screening Question Generation',
-        summary: 'Builds a draft question set from the resume and the score evidence.',
-        steps: [
-          { label: 'Recruiter selects', type: 'human' },
-          { label: 'Pull resume + score', type: 'data' },
-          { label: 'Generate questions', type: 'ai' },
-          { label: 'Recruiter edits', type: 'human' },
-          { label: 'Save to Airtable', type: 'data' },
-        ],
-      },
-    ],
   },
   {
     id: 'invoice-quickbooks',
+    images: projectImages('5-invoice-to-quickbooks', [
+      [1, 'Overview'],
+      [2, 'System Map'],
+      [3, 'Zap 1: Collect Invoices'],
+      [4, 'Zap 2: Read, Check & Book'],
+    ]),
     number: '04',
     name: 'Invoice-to-QuickBooks Automation',
     tier: 'Medium-High',
@@ -702,65 +586,24 @@ export const projects: Project[] = [
       'Vendor lookup happens before create, which blocks duplicate vendor records.',
       'The source PDF stays attached and linked in Sheets, so any bill can be traced back.',
     ],
-    overview: [
-      { label: 'Email or Drive PDF', type: 'trigger' },
-      { label: 'Zap intake', type: 'action' },
-      { label: 'Gemini extraction', type: 'ai' },
-      { label: 'Confidence gate', type: 'action' },
-      { label: 'QuickBooks bill', type: 'action' },
-      { label: 'Sheets + Slack', type: 'data' },
-    ],
-    workflows: [
-      {
-        id: 'email-intake',
-        name: 'Zap 1 — Email Intake',
-        summary: 'Finds invoice PDFs in the shared inbox and hands them to the processor.',
-        steps: [
-          { label: 'Gmail filter match', type: 'trigger' },
-          { label: 'Find PDF attachment', type: 'action' },
-          { label: 'Upload to Drive', type: 'action' },
-          { label: 'Trigger processor', type: 'action' },
-          { label: 'Mark email processed', type: 'action' },
-        ],
-      },
-      {
-        id: 'drive-intake',
-        name: 'Zap 2 — Drive Intake',
-        summary: 'Watches a shared vendor folder for PDFs that arrive outside email.',
-        steps: [
-          { label: 'New PDF in folder', type: 'trigger' },
-          { label: 'Skip duplicates', type: 'action' },
-          { label: 'Filter invoice naming', type: 'action' },
-          { label: 'Trigger processor', type: 'action' },
-          { label: 'Write receipt row', type: 'data' },
-        ],
-      },
-      {
-        id: 'invoice-processor',
-        name: '14-Step Processor',
-        summary:
-          'The guarded core: read, validate, score, match the vendor, then write or flag. No step can skip the gate.',
-        steps: [
-          { label: 'Fetch file reference', type: 'trigger' },
-          { label: 'Download PDF', type: 'action' },
-          { label: 'Text extraction', type: 'action' },
-          { label: 'Gemini line-item parse', type: 'ai' },
-          { label: 'Schema validation', type: 'action' },
-          { label: 'Confidence score', type: 'ai' },
-          { label: 'Vendor match', type: 'data' },
-          { label: 'Duplicate bill check', type: 'action' },
-          { label: '80% confidence gate', type: 'action' },
-          { label: 'Create QuickBooks bill', type: 'action' },
-          { label: 'Attach source PDF', type: 'action' },
-          { label: 'Slack flag if weak', type: 'human' },
-          { label: 'Sheets audit row', type: 'data' },
-          { label: 'Slack run summary', type: 'action' },
-        ],
-      },
-    ],
   },
   {
     id: 'lumina-crafts',
+    images: projectImages('6-lumina-crafts-order-processing', [
+      [1, 'Overview'],
+      [2, 'All 12 Scenarios'],
+      [4, 'Placing the Order'],
+      [5, 'Special Orders'],
+      [6, 'Assigning a Craftsman'],
+      [7, 'Craftsman Progress'],
+      [8, 'Finishing & Billing the Balance'],
+      [9, 'Paying & Shipping'],
+      [10, 'Tracking Delivery'],
+      [11, 'Changing Shipping Details'],
+      [12, 'Cancellations & Refunds'],
+      [13, 'Trello Board Sync'],
+      [14, 'Archiving Delivered Orders'],
+    ]),
     number: '05',
     name: 'Custom Order Processing System',
     demo: 'Demo: Lumina Crafts',
@@ -827,92 +670,17 @@ export const projects: Project[] = [
       'Shipping rates come from EasyPost per parcel, and the label count must match the parcel count.',
       'Every status change writes to Sheets and Trello, so the board and the record cannot drift apart.',
     ],
-    overview: [
-      { label: 'Google Form order', type: 'trigger' },
-      { label: 'Validate + record', type: 'action' },
-      { label: 'Square deposit', type: 'action' },
-      { label: 'Trello build queue', type: 'data' },
-      { label: 'EasyPost labels', type: 'action' },
-      { label: 'HubSpot + Slack', type: 'data' },
-    ],
-    workflows: [
-      {
-        id: 'order-intake',
-        name: 'Order Intake',
-        summary: 'Turns a submitted brief into a validated order, a queue card and a CRM contact.',
-        steps: [
-          { label: 'Form submitted', type: 'trigger' },
-          { label: 'Apps Script validation', type: 'action' },
-          { label: 'Create sheet record', type: 'data' },
-          { label: 'Trello card + status', type: 'data' },
-          { label: 'HubSpot contact sync', type: 'action' },
-          { label: 'Confirmation Gmail', type: 'action' },
-        ],
-      },
-      {
-        id: 'deposit-payment',
-        name: 'Deposit & Payment',
-        summary: 'Sends the Square deposit link and moves the order when money clears.',
-        steps: [
-          { label: 'Order accepted', type: 'trigger' },
-          { label: 'Create Square link', type: 'action' },
-          { label: 'Record deposit state', type: 'data' },
-          { label: 'Trello moves to Paid', type: 'action' },
-          { label: 'Reminder if unpaid', type: 'action' },
-        ],
-      },
-      {
-        id: 'production-queue',
-        name: 'Production Queue',
-        summary: 'Assigns the craftsman and keeps one visible status per order.',
-        steps: [
-          { label: 'Deposit cleared', type: 'trigger' },
-          { label: 'Assign craftsman', type: 'action' },
-          { label: 'Trello status update', type: 'data' },
-          { label: 'Mid-craft exception', type: 'human' },
-          { label: 'Customer status email', type: 'action' },
-        ],
-      },
-      {
-        id: 'shipping-tracking',
-        name: 'Shipping & Tracking',
-        summary: 'Prices each parcel, buys labels and emails tracking without a handoff.',
-        steps: [
-          { label: 'Order marked ready', type: 'trigger' },
-          { label: 'EasyPost rate lookup', type: 'action' },
-          { label: 'Multi-parcel labels', type: 'action' },
-          { label: 'Save tracking to sheet', type: 'data' },
-          { label: 'Tracking email', type: 'action' },
-        ],
-      },
-      {
-        id: 'refunds-exceptions',
-        name: 'Refunds & Exceptions',
-        summary: 'Applies the rule table and routes anything unusual to a person.',
-        steps: [
-          { label: 'Refund or cancel request', type: 'trigger' },
-          { label: 'Check rule table', type: 'action' },
-          { label: 'Approve or route to Slack', type: 'human' },
-          { label: 'Square refund', type: 'action' },
-          { label: 'Update Trello + sheet', type: 'data' },
-        ],
-      },
-      {
-        id: 'archive-crm',
-        name: 'Daily Archive & CRM Sync',
-        summary: 'Closes finished orders, syncs HubSpot and posts the daily summary.',
-        steps: [
-          { label: 'Daily schedule', type: 'trigger' },
-          { label: 'Archive closed orders', type: 'data' },
-          { label: 'HubSpot deal sync', type: 'action' },
-          { label: 'Slack day summary', type: 'action' },
-          { label: 'Clear working sheet', type: 'data' },
-        ],
-      },
-    ],
   },
   {
     id: 'saltmarrow-triage',
+    images: projectImages('4-customer-support-triage-saltmarrow', [
+      [1, 'Overview'],
+      [2, 'System Map'],
+      [3, 'Main: Triage & Draft'],
+      [4, 'Main: Follow-Up'],
+      [5, 'Resolution Check & Ticket Save'],
+      [6, 'Saving Escalated Tickets'],
+    ]),
     number: '06',
     name: 'Customer Support Triage Automation',
     demo: 'Demo: Saltmarrow Chartworks',
@@ -971,55 +739,6 @@ export const projects: Project[] = [
       'Every outbound reply is a human-reviewed draft. The system never auto-sends.',
       'Follow-ups stop after two rounds or 48 weekday hours, whichever comes first.',
       'Drafts must draw on retrieved SOP or ticket text, and low-similarity cases go to a person.',
-    ],
-    overview: [
-      { label: 'Email + form inquiry', type: 'trigger' },
-      { label: 'Merge + dedupe', type: 'action' },
-      { label: 'Safety floor', type: 'human' },
-      { label: 'Supabase vector search', type: 'data' },
-      { label: 'Gemini HTML draft', type: 'ai' },
-      { label: 'Review + send + audit', type: 'human' },
-    ],
-    workflows: [
-      {
-        id: 'unified-intake',
-        name: 'Unified Inquiry Intake',
-        summary: 'Builds one ticket from every channel and raises the urgency floor by rule.',
-        steps: [
-          { label: 'Gmail + Form events', type: 'trigger' },
-          { label: 'Merge into one ticket', type: 'action' },
-          { label: 'Detect follow-up thread', type: 'action' },
-          { label: 'Safety keyword scan', type: 'action' },
-          { label: 'Set urgency floor', type: 'human' },
-          { label: 'Queue for draft', type: 'data' },
-        ],
-      },
-      {
-        id: 'rag-draft-review',
-        name: 'RAG Draft & Human Review',
-        summary: 'Finds SOPs and past tickets, then leaves an editable draft for a person.',
-        steps: [
-          { label: 'Ticket queued', type: 'trigger' },
-          { label: 'Vector search SOPs + tickets', type: 'data' },
-          { label: 'Gemini HTML draft', type: 'ai' },
-          { label: 'Draft in Gmail', type: 'action' },
-          { label: 'Human review + edit', type: 'human' },
-          { label: 'Send from Gmail', type: 'action' },
-        ],
-      },
-      {
-        id: 'followup-archive',
-        name: 'Follow-Up Cap & Archive',
-        summary: 'Stops runaway chase threads and grows the vector archive from sent work.',
-        steps: [
-          { label: 'Awaiting reply check', type: 'trigger' },
-          { label: 'Round count vs 2', type: 'action' },
-          { label: '48 weekday-hour timer', type: 'action' },
-          { label: 'Stop or draft follow-up', type: 'human' },
-          { label: 'Audit sent resolution', type: 'data' },
-          { label: 'Embed into Supabase', type: 'ai' },
-        ],
-      },
     ],
   },
 ]

@@ -2,20 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { benchmarkDisclaimer } from '../data/portfolioData'
 import type { Project } from '../data/portfolioData'
 import { TierBadge } from './TierBadge'
-import { WorkflowDiagram } from './WorkflowDiagram'
 
 interface ProjectDrawerProps {
   project: Project
   onClose: () => void
 }
 
-type Tab = { id: string; name: string; summary: string }
+type Tab = { id: string; name: string; image: string; summary?: string }
 
 const sectionHeading =
   'mono-label flex items-center gap-2 text-[10px] text-ink/45 before:h-2 before:w-2 before:bg-ember'
 
 export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
-  const [activeTabId, setActiveTabId] = useState('overview')
+  const [activeTabId, setActiveTabId] = useState('image-0')
   const [isZoomed, setIsZoomed] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -25,20 +24,13 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
     isZoomedRef.current = isZoomed
   }, [isZoomed])
 
-  const tabs: Tab[] = [
-    { id: 'overview', name: 'System Overview', summary: project.summary },
-    ...project.workflows.map((workflow) => ({
-      id: workflow.id,
-      name: workflow.name,
-      summary: workflow.summary,
-    })),
-  ]
+  const tabs: Tab[] = project.images.map((image, index) => ({
+    id: `image-${index}`,
+    name: image.label,
+    image: image.src,
+    summary: index === 0 ? project.summary : undefined,
+  }))
   const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0]
-  const activeSteps =
-    activeTabId === 'overview'
-      ? project.overview
-      : (project.workflows.find((workflow) => workflow.id === activeTabId)?.steps ??
-        project.overview)
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null
@@ -171,7 +163,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
           <div
             role="tablist"
             aria-label={`${project.name} workflows`}
-            className="no-scrollbar sticky top-0 z-10 flex gap-1 overflow-x-auto border-b border-grid bg-white px-3 md:px-6"
+            className="no-scrollbar sticky top-0 z-10 flex flex-nowrap gap-1 overflow-x-auto border-b border-grid bg-white px-3 md:px-6"
           >
             {tabs.map((tab) => {
               const isActive = tab.id === activeTabId
@@ -221,9 +213,11 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h3 className="text-[15px] font-bold text-ink">{activeTab.name}</h3>
-                  <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink/65">
-                    {activeTab.summary}
-                  </p>
+                  {activeTab.summary && (
+                    <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-ink/65">
+                      {activeTab.summary}
+                    </p>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -234,13 +228,18 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 </button>
               </div>
 
-              <div className="mt-5 bg-white p-3 md:p-5">
-                <WorkflowDiagram steps={activeSteps} />
+              <div className="mt-5 border border-grid bg-white p-2 md:p-3">
+                <img
+                  key={activeTab.image}
+                  src={activeTab.image}
+                  alt={activeTab.name}
+                  className="block h-auto w-full"
+                  width={1400}
+                  height={934}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-
-              <p className="mono-label mt-3 text-[8.5px] text-ink/40">
-                Schematic view. Final diagram asset sits in the PDF case study.
-              </p>
             </section>
 
             <section className="mt-9" aria-labelledby={`problem-${project.id}`}>
@@ -317,11 +316,11 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
             role="dialog"
             aria-modal="true"
             aria-label={`${activeTab.name} diagram, zoomed`}
-            className="relative flex max-h-[88vh] w-full max-w-3xl flex-col border border-ink bg-white"
+            className="relative flex max-h-[92vh] w-full max-w-[1400px] flex-col border border-ink bg-white"
           >
             <div className="flex items-center justify-between gap-3 border-b border-ink px-4 py-3">
               <p className="mono-label text-[9px] text-ink/55">
-                Zoom / {activeTab.name} / Schematic
+                Zoom / {activeTab.name}
               </p>
               <button
                 type="button"
@@ -332,11 +331,14 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 <span aria-hidden="true">×</span>
               </button>
             </div>
-            <div className="overflow-y-auto p-4 md:p-6">
-              <WorkflowDiagram steps={activeSteps} large />
-              <p className="mono-label mt-4 text-[8.5px] normal-case tracking-[0.04em] text-ink/45">
-                Diagram placeholder. The annotated version is in the PDF case study.
-              </p>
+            <div className="overflow-auto bg-white p-2 md:p-4">
+              <img
+                src={activeTab.image}
+                alt={activeTab.name}
+                className="block h-auto w-full"
+                width={1400}
+                height={934}
+              />
             </div>
           </div>
         </div>
