@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { benchmarkDisclaimer } from '../data/portfolioData'
 import type { Project } from '../data/portfolioData'
-import { TierBadge } from './TierBadge'
 
 interface ProjectDrawerProps {
   project: Project
@@ -99,12 +98,9 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
       >
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-ink px-5 py-5 md:px-8 md:py-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="mono-label text-[10px] text-ink/45">
-                System {project.number} / 06
-              </span>
-              <TierBadge tier={project.tier} />
-            </div>
+            <span className="mono-label block text-[10px] text-ink/45">
+              System {project.number} / 06
+            </span>
             <h2
               id={`project-${project.id}-title`}
               className="mt-2.5 text-xl font-extrabold leading-tight tracking-[-0.01em] text-ink md:text-2xl"
@@ -112,9 +108,6 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               {project.name}
             </h2>
             {project.demo && <p className="mono-label mt-1.5 text-[9px] text-ink/45">{project.demo}</p>}
-            <p className="mono-label mt-2 text-[9px] normal-case tracking-[0.04em] text-ink/50">
-              {project.tierNote}
-            </p>
           </div>
 
           <div className="flex shrink-0 items-start gap-2">

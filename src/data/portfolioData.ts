@@ -341,15 +341,11 @@ export const projectImages = (slug: string, pages: ImagePage[]): ProjectImage[] 
     label,
   }))
 
-export type ProjectTier = 'Low' | 'Medium' | 'Medium-High' | 'High' | 'Highest'
-
 export interface Project {
   id: string
   number: string
   name: string
   demo?: string
-  tier: ProjectTier
-  tierNote: string
   filters: string[]
   stack: string[]
   images: ProjectImage[]
@@ -376,8 +372,6 @@ export const projects: Project[] = [
     ]),
     number: '01',
     name: 'Facebook Page Chat Agent',
-    tier: 'Low',
-    tierNote: '1 workflow, 2 branches',
     filters: ['n8n', 'Customer Ops'],
     stack: ['n8n', 'Messenger', 'Google Docs', 'Gemini'],
     summary:
@@ -431,8 +425,6 @@ export const projects: Project[] = [
     ]),
     number: '02',
     name: 'AI Receptionist (Voice Booking)',
-    tier: 'Medium',
-    tierNote: '5 tool-call workflows: GetSlots, BookSlots, UpdateSlots, CancelSlots, Call Results',
     filters: ['n8n', 'Customer Ops'],
     stack: ['n8n', 'Vapi', 'Google Calendar', 'Airtable'],
     summary:
@@ -487,8 +479,6 @@ export const projects: Project[] = [
     ]),
     number: '03',
     name: 'HR Evaluation & Screening Assistant',
-    tier: 'Medium',
-    tierNote: '3 workflows',
     filters: ['n8n', 'Back-Office'],
     stack: ['n8n', 'Airtable', 'Gmail', 'Google Calendar', 'Gemini', 'OpenAI', 'Claude'],
     summary:
@@ -542,8 +532,6 @@ export const projects: Project[] = [
     ]),
     number: '04',
     name: 'Invoice-to-QuickBooks Automation',
-    tier: 'Medium-High',
-    tierNote: '2 Zaps, 14-step processor',
     filters: ['Zapier', 'Back-Office'],
     stack: ['Zapier', 'Gmail', 'Google Drive', 'Gemini', 'QuickBooks', 'Google Sheets', 'Slack'],
     summary:
@@ -607,8 +595,6 @@ export const projects: Project[] = [
     number: '05',
     name: 'Custom Order Processing System',
     demo: 'Demo: Lumina Crafts',
-    tier: 'High',
-    tierNote: '12 event-driven scenarios',
     filters: ['Make.com', 'Customer Ops', 'Back-Office'],
     stack: [
       'Make.com',
@@ -684,8 +670,6 @@ export const projects: Project[] = [
     number: '06',
     name: 'Customer Support Triage Automation',
     demo: 'Demo: Saltmarrow Chartworks',
-    tier: 'Highest',
-    tierNote: '3 workflows + vector RAG',
     filters: ['n8n', 'Customer Ops'],
     stack: [
       'n8n',
