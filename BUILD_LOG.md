@@ -1,7 +1,7 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 10, 2026 — Text that sat on the dots in `#hero`, `#projects` and `#process` now has a white plate; each process step is one bordered card.
+December 10, 2026 — Every new white plate and chip in `#hero`, `#projects` and `#process` now carries the site's 4px ember offset accent (`shadow-offset-ember`).
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning
@@ -70,6 +70,11 @@ December 10, 2026 — Text that sat on the dots in `#hero`, `#projects` and `#pr
 - Header text: each dot-grid section opens with one white `border border-ink` plate that holds its eyebrow, heading and lead. Hero plate and the hero capability label chip use the same border as the run-log panel; project and process plates use the same border as their own cards.
 - The dots and the sweep still run behind all of this. Nothing was removed; a white surface now sits between the text and the moving dots.
 
+### Ember accent on the new plates
+- Accent reused, not new: the existing `shadow-offset-ember` class from `tailwind.config.js` (`box-shadow: 4px 4px 0 0 #D9531E`), the same one on the project cards, the hero run-log panel, the About frame and the FAQ booking card. No new colour, size, offset or variant.
+- Applied to: the 5 `#process` step cards, the `#hero` intro plate, the `#hero` `TOOLING` chip, the `#projects` header plate, and the `Showing N of 6 systems` caption chip. The `#process` header plate got it too, so both dot-grid header plates match.
+- Borders, white fill, copy, padding, grid columns and breakpoints are unchanged from the readability round. The offset is a `box-shadow`, so it takes no layout space and the sweep layers behind the panels stay as they were.
+
 ### Links and behavior
 - New-tab links carry `target="_blank"`, `rel="noopener noreferrer"` and an `sr-only` "(opens in a new tab)" note: header CTA (desktop and mobile menu), hero primary CTA, 3 Services buttons, the FAQ booking button, the footer CTA and the Upwork, OnlineJobs.ph and LinkedIn buttons.
 - Same-tab on purpose: `#hero`, `#projects`, `#services`, `#process`, `#about`, `#faq` anchors, both `mailto:` links, and the drawer's "Download Full Case Study PDF" (it has `download`).
@@ -92,6 +97,7 @@ December 10, 2026 — Text that sat on the dots in `#hero`, `#projects` and `#pr
 - Parallax unchanged: `matrix(1, 0, 0, 1, 0, 60)` at 120px of scroll. No console errors and no failed requests during a full load, scroll to `#faq` and back. Cumulative layout shift recorded 0.0001.
 - Frame timing: 16.7ms per frame with all animations paused, 23-31ms while scrolling with the sweep and pulses running in this cloud browser. The numbers vary run to run on the shared VM, and no CSS change (layer promotion, containment, `will-change`) moved them.
 - Readability round checks on the live site (deployment `dep-3eae524b-process-cards-20261210-1`): stills of `#process` before and after at 1440px, plus after at 768px and 390px. All 5 step cards read `0.8px` (1 CSS px at this zoom) `rgb(15, 30, 54)` border on `rgb(255, 255, 255)` fill, all 202px tall at 1440px, so the titles and descriptions now sit on white. Header plates exist in `#hero`, `#projects` and `#process`. Three `.sweep-dots` layers still run, one `running` and two `paused` off-screen. Layout shift at load is 0, no console errors, no sideways scroll at 390px or 768px, and no element in the three sections crosses the viewport edge at those widths. Hero plate measures 350px inside a 390px viewport.
+- Ember accent checks on the live site (deployment `dep-3eae524b-ember-accent-20261210-1`): all 5 `#process` step cards, the `#process` and `#projects` header plates, the `#hero` intro plate, the `TOOLING` chip and the `Showing 6 of 6 systems` chip read the same computed shadow as the reference project card and hero run-log panel: `rgb(217, 83, 30) 4px 4px 0px 0px`. Stills of `#process` and `#hero` at 1440px show the accent on the right and bottom edges. Three `.sweep-dots` layers still present, layout shift at load 0, no console errors, and no sideways scroll or element past the viewport edge at 390px or 768px.
 - Sweep checks at 1440px on the live site: four stills taken at 0, 2, 4 and 6 seconds of the 8-second loop show the lit band at the top-left corner, then the left/centre, then centre-right, then the bottom-right corner. `mask-position` read 86%, 65%, 40% and 15% at those shots. No console errors, no failed requests, hero height 914.9px before and after, about 16.8ms per frame while scrolling. Parallax still reads `translate3d(0, 60px, 0)` at 120px of scroll. With reduced motion emulated the sweep layer is `display: none`, 0 running animations, and the grid layer keeps `transform: none` after scrolling.
 
 ## Next exact step

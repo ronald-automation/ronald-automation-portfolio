@@ -13,7 +13,7 @@ export function ProcessSection() {
       <div className="shell relative z-10 py-16 md:py-24">
         {/* White plate keeps the header text off the moving dots. Same 1px ink
             border and white fill as the service cards. */}
-        <div className="max-w-3xl border border-ink bg-white p-5 sm:p-7">
+        <div className="max-w-3xl border border-ink bg-white p-5 shadow-offset-ember sm:p-7">
           <p className="mono-label text-ink/45">{process.eyebrow}</p>
 
           <h2
@@ -28,7 +28,10 @@ export function ProcessSection() {
 
         <ol className="mt-10 grid gap-3 md:grid-cols-5 md:gap-3">
           {process.steps.map((step) => (
-            <li key={step.number} className="flex flex-col border border-ink bg-white">
+            <li
+              key={step.number}
+              className="flex flex-col border border-ink bg-white shadow-offset-ember"
+            >
               {/* The number box from before, now the card header. */}
               <div className="flex items-center gap-3 border-b border-grid px-4 py-3 md:px-3.5">
                 <span

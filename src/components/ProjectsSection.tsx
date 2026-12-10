@@ -28,7 +28,7 @@ export function ProjectsSection() {
       <div className="shell relative z-10 py-16 md:py-24">
         {/* White plate keeps the header text off the moving dots. Same 1px ink
             border and white fill as the project cards. */}
-        <div className="max-w-3xl border border-ink bg-white p-5 sm:p-7">
+        <div className="max-w-3xl border border-ink bg-white p-5 shadow-offset-ember sm:p-7">
           <p className="mono-label text-ink/45">04 / Systems</p>
 
           <h2
@@ -67,7 +67,7 @@ export function ProjectsSection() {
         </div>
 
         <p
-          className="mono-label mt-5 inline-flex w-fit border border-ink bg-white px-2.5 py-1.5 text-[9px] text-ink/45"
+          className="mono-label mt-5 inline-flex w-fit border border-ink bg-white px-2.5 py-1.5 text-[9px] text-ink/45 shadow-offset-ember"
           aria-live="polite"
         >
           Showing {filteredProjects.length} of {projects.length} systems

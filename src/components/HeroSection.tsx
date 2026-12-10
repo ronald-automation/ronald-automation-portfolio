@@ -18,7 +18,7 @@ export function HeroSection() {
           <div>
             {/* White plate behind the intro copy. Same 1px ink border and white
                 fill as the run-log panel and the capability chips. */}
-            <div className="border border-ink bg-white p-5 sm:p-7 lg:p-8">
+            <div className="border border-ink bg-white p-5 shadow-offset-ember sm:p-7 lg:p-8">
               <div className="mb-7 flex items-center gap-3">
                 <span className="h-2.5 w-2.5 shrink-0 bg-ember" aria-hidden="true" />
                 <p className="mono-label text-ink/65">{hero.kicker}</p>
@@ -52,7 +52,7 @@ export function HeroSection() {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-ink/20 pt-6">
-              <span className="mono-label mr-1 inline-flex items-center border border-ink bg-white px-2.5 py-1.5 text-ink/50">
+              <span className="mono-label mr-1 inline-flex items-center border border-ink bg-white px-2.5 py-1.5 text-ink/50 shadow-offset-ember">
                 {hero.capabilityLabel}
               </span>
               {hero.capabilities.map((tool) => (
