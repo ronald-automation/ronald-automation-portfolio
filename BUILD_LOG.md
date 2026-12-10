@@ -43,8 +43,8 @@ Add the Section 12 site metadata: set the page title and meta description, add t
 - The drawer's "Download Full Case Study PDF" points at `/Automation_Portfolio.pdf`, which is now in `public/`.
 - FAQ questions and answers use the exact blueprint wording supplied for Prompt 3.
 - Contact is the navy band in `SiteFooter.tsx`, with a Calendly CTA and four profile links.
-- Filter tag assignment per project: still not confirmed as final.
-- HR Evaluation & Screening Assistant: still needs the decision on which 2 of 4 actions share one workflow.
+- RESOLVED: filter tag assignment per project is now fixed per BLUEPRINT.md Section 4, and the live filters match it (All 6, n8n 4, Make.com 1, Zapier 1, Customer Ops 4, Back-Office 3).
+- RESOLVED: for the HR Evaluation & Screening Assistant, interview scheduling and screening-question generation share one workflow, shown together under the "Screening & Booking" tab, per BLUEPRINT.md Section 4.
 - Freebuff plan's exact session/usage limits: not documented anywhere — track manually per account.
 - Doc link for the Reference section below: not yet inserted.
 

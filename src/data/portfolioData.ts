@@ -1,4 +1,4 @@
-export const CALENDLY_URL = 'https://calendly.com/ronaldjames-montebon-va/discoverycall'
+export const CALENDLY_URL = 'https://calendly.com/ronaldjames-montebon-va/discovery-call'
 export const UPWORK_URL = 'https://www.upwork.com/freelancers/~011fafc5bcee22906e'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/ronald-james-montebona1776a331'
 export const ONLINEJOBS_URL = 'https://www.onlinejobs.ph/jobseekers/info/5429997'

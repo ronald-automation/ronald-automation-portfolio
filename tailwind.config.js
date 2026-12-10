@@ -14,7 +14,7 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {
-        shell: '1200px',
+        shell: '1360px',
       },
       boxShadow: {
         offset: '4px 4px 0 0 #0F1E36',
