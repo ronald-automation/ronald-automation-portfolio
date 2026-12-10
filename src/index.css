@@ -44,11 +44,6 @@
     background-size: 20px 20px;
   }
 
-  /* Hero-only ambient pulse over the static dot grid. */
-  .pulse-layer {
-    @apply pointer-events-none absolute inset-0 overflow-hidden;
-  }
-
   /* Shifting copy of the static hero grid. Sits behind the content. */
   .dot-grid-layer {
     @apply pointer-events-none absolute inset-x-0 z-0;
@@ -59,11 +54,30 @@
     transform: translate3d(0, 0, 0);
   }
 
-  .pulse-dot {
-    @apply absolute h-[5px] w-[5px] rounded-full bg-ink opacity-0;
-    animation-name: dot-pulse;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
+  /* Same grid, darker dots, but only visible inside a soft diagonal band.
+     The band moves by animating the mask position, so the dots underneath
+     light up in sequence. The grid itself never moves. */
+  .sweep-dots {
+    @apply pointer-events-none absolute inset-0;
+    background-image: radial-gradient(#334155 1.7px, transparent 1.7px);
+    background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(
+      135deg,
+      transparent calc(50% - 95px),
+      #000 50%,
+      transparent calc(50% + 95px)
+    );
+    mask-image: linear-gradient(
+      135deg,
+      transparent calc(50% - 95px),
+      #000 50%,
+      transparent calc(50% + 95px)
+    );
+    -webkit-mask-size: 200% 200%;
+    mask-size: 200% 200%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation: dot-sweep 8s linear infinite;
   }
 
   .no-scrollbar {
@@ -88,17 +102,15 @@
   }
 }
 
-@keyframes dot-pulse {
-  0%,
-  10% {
-    opacity: 0;
+/* Band centre travels from the bottom-right corner to the top-left corner. */
+@keyframes dot-sweep {
+  from {
+    -webkit-mask-position: 100% 100%;
+    mask-position: 100% 100%;
   }
-  17.5% {
-    opacity: 0.45;
-  }
-  25%,
-  100% {
-    opacity: 0;
+  to {
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
   }
 }
 
@@ -122,9 +134,8 @@
     scroll-behavior: auto;
   }
 
-  .pulse-dot {
-    animation: none !important;
-    opacity: 0 !important;
+  .sweep-dots {
+    display: none !important;
   }
 
   .dot-grid-layer {

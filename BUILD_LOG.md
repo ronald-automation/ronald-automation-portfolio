@@ -1,7 +1,7 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 10, 2026 — Hero dot-grid pulse added; build log consolidated to match the live site (commit `75a9503` plus this round).
+December 10, 2026 — Hero dot-grid pulse replaced by a directional scan sweep; build log consolidated to match the live site.
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning
@@ -11,7 +11,7 @@ December 10, 2026 — Hero dot-grid pulse added; build log consolidated to match
 - [x] Site metadata (title, description, favicon, share image, Open Graph + Twitter tags)
 - [x] Published on Freebuff Sites and proofread
 - [x] Layout refinement round (width step, two-column Approach, About, hero run-log card, FAQ booking card)
-- [x] Hero dot-grid pulse (decorative, reduced-motion aware)
+- [x] Hero dot-grid scan sweep (decorative, reduced-motion aware)
 
 ## Stack and structure
 - Vite + React 18 + TypeScript + Tailwind 3, one page at `/`.
@@ -45,12 +45,12 @@ December 10, 2026 — Hero dot-grid pulse added; build log consolidated to match
 ### Hero run-log card
 - The card fills its column at 1440px (400px) and at 1680/1920px (460px), up from a fixed 340px. Header, row padding, step numbers, labels, detail text, badges and footer scale up with it on desktop only. Content and styling are unchanged.
 
-### Hero dot-grid pulse and parallax
-- Decorative layers inside `#hero` only. The dot pattern and its 20px spacing are unchanged.
-- Pulse, CSS only: 22 absolutely positioned 5px dots, each with its own `animation-duration` (16–26s) and `animation-delay`, so the pulses stagger. Opacity goes 0 → 0.45 → 0 once per cycle, which is a 2–4 second pulse. No JS runs per frame.
-- Parallax: the grid sits on its own layer with an 80px overhang top and bottom. A passive scroll listener, one rAF per scroll burst, sets `translate3d(0, scrollY * 0.5, 0)` capped at 70px. The layer is composited, so scrolling stays smooth, and nothing runs while the page is idle.
-- Opacity-only animation on a `pointer-events: none`, `aria-hidden` layer, so no layout shift, no pointer interference and minimal repaint.
-- `prefers-reduced-motion: reduce` sets `animation: none` and keeps the dots at opacity 0, so   both effects are off, the grid layer is forced to `transform: none`, the scroll listener is skipped, and the page shows a fully static grid.
+### Hero dot-grid scan sweep and parallax
+- Decorative layers inside `#hero` only. The dot pattern and its 20px spacing are unchanged. The earlier 22 scattered pulsing dots were removed: isolated random flickers did not read as motion.
+- Sweep, CSS only: a second copy of the dot grid sits inside the grid layer, with darker 1.7px dots. A soft 190px diagonal band in `mask-image` (fade in, solid centre, fade out) reveals only the dots under it, so the dots light up in sequence as the band passes. `mask-position` animates from bottom-right to top-left over 8s, linear and endless. No JS runs per frame.
+- Parallax, unchanged: the grid sits on its own layer with an 80px overhang top and bottom. A passive scroll listener, one rAF per scroll burst, sets `translate3d(0, scrollY * 0.5, 0)` capped at 70px. The layer is composited, so scrolling stays smooth, and nothing runs while the page is idle. The sweep lives inside this layer, so the lit dots stay on the same grid when the page scrolls.
+- Mask-only animation on a `pointer-events: none`, `aria-hidden` layer, so no layout shift, no pointer interference and minimal repaint.
+- `prefers-reduced-motion: reduce` sets `display: none` on the sweep layer, so the hero shows the plain static grid, the grid layer is forced to `transform: none`, and the scroll listener is skipped.
 
 ### Links and behavior
 - New-tab links carry `target="_blank"`, `rel="noopener noreferrer"` and an `sr-only` "(opens in a new tab)" note: header CTA (desktop and mobile menu), hero primary CTA, 3 Services buttons, the FAQ booking button, the footer CTA and the Upwork, OnlineJobs.ph and LinkedIn buttons.
@@ -67,7 +67,7 @@ December 10, 2026 — Hero dot-grid pulse added; build log consolidated to match
 - Live checks: filters match the blueprint counts; all external links open a new tab with the right `target`/`rel`; anchors and both `mailto:` links stay in the same tab; all 6 drawers open, close, and their tab labels match Section 4; every tab image loads; the lightbox opens and closes; the modeled-estimate label shows in every drawer; the PDF and headshot return 200; no console errors; no sideways scroll at 390px or 768px.
 - About, nav and hero-card checks: at 390/768/1440/1680/1920 the Core Stack sits in the right column under the paragraph; the headshot renders 418×523 at 1440/1680/1920; the run-log card fills its column with 0px gaps; "About" scrolls to `#about` on desktop and in the mobile menu.
 - FAQ card checks: beside the accordion at 1440 and 1920, below it at 768 and 390; button opens `https://calendly.com/ronaldjames-montebon-va/discovery-call` in a new tab.
-- Pulse checks: dots animate on the live hero, no console errors, layout metrics unchanged on load.
+- Sweep checks at 1440px on the live site: four stills taken at 0, 2, 4 and 6 seconds of the 8-second loop show the lit band at the top-left corner, then the left/centre, then centre-right, then the bottom-right corner. `mask-position` read 86%, 65%, 40% and 15% at those shots. No console errors, no failed requests, hero height 914.9px before and after, about 16.8ms per frame while scrolling. Parallax still reads `translate3d(0, 60px, 0)` at 120px of scroll. With reduced motion emulated the sweep layer is `display: none`, 0 running animations, and the grid layer keeps `transform: none` after scrolling.
 
 ## Next exact step
 Publish via Vercel or Netlify (connect the GitHub repo), since Freebuff's own Publish button isn't the final destination. Repo: https://github.com/ronald-automation/ronald-automation-portfolio.
