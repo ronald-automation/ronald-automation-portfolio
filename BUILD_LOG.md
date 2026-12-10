@@ -1,15 +1,17 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 10, 2026 — Prompt 3 built (services, process, about, FAQ, contact).
+December 10, 2026 — Pre-publish self-check passed; site published. Account: Freebuff, denciotigs@gmail.com.
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning (header, hero, approach)
 - [x] Prompt 2 — Project Grid + Drawer (6 case studies, filters)
 - [x] Prompt 3 — Services, Process, About, FAQ, Contact
 - [x] Image assets exported and placed in public/images/projects/
-- [ ] Full PDF deck placed at public/Automation_Portfolio.pdf
-- [ ] Headshot added (optional, later)
+- [x] Full PDF deck placed at public/Automation_Portfolio.pdf
+- [x] Headshot added (optional, later)
+- [x] Pre-publish self-check passed (Section 12: links, filters, benchmark labels, mobile)
+- [x] Published and proofread
 
 ## What's actually done right now
 - Vite + React 18 + TypeScript + Tailwind 3 scaffold, one page at `/`.
@@ -30,9 +32,11 @@ December 10, 2026 — Prompt 3 built (services, process, about, FAQ, contact).
 - No code uses `window.open` or `window.location` for links.
 - All six systems, diagram images, guardrails and modeled benchmarks live in `projects` in `portfolioData.ts`. The `images` array lists each diagram page with its own tab label. Page numbers can skip (Lumina has no page 3), so every entry names its page.
 - `npm run build` passes (tsc + vite).
+- Self-check on December 10, 2026 passed, with no fixes needed: filters return the exact Section 12 counts; all 9 external links open a new tab with the right `target`/`rel`; anchors and both `mailto:` links stay in the same tab; all 6 drawers open and close, and their tab labels match Section 4; every tab image loads; the lightbox opens and closes; every drawer shows the modeled-estimate label; the PDF and headshot return 200; no console errors; no sideways scroll at 390px or 768px; Lumina's 13 tabs scroll on mobile; the headshot and all copy were checked.
+- Published on Freebuff Sites. Live URL: https://ronald-automation-portfolio-7njshi.freebuff.site (preview: https://ronald-automation-portfolio-7njshi-preview.freebuff.site). Probing the live URL shows 200, 6 cards, all drawer images and the PDF loading, and no console errors. The 22 MB PDF is served as a static asset.
 
 ## Next exact step
-Run the pre-publish self-check: proofread the copy, view the headshot, open the PDF, open each project drawer, click each CTA once, then publish.
+Add the Section 12 site metadata: set the page title and meta description, add the RJM favicon (navy #0F1E36 with an orange #D9531E accent), make the 1200×630 share image with the design tokens, and add `og:title`, `og:description`, `og:image` and `twitter:card` tags. Then rebuild, redeploy to Freebuff Sites and re-check the live URL.
 
 ## Known issues / half-finished bits
 - Nav links `#services`, `#process`, `#faq` now point at real sections.
