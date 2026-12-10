@@ -17,10 +17,11 @@ export function SiteFooter() {
             <a
               href={contact.ctaHref}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="btn border-ember bg-ember px-7 py-4 text-sm font-semibold text-white shadow-[4px_4px_0_0_#FFFFFF] transition hover:-translate-y-0.5 hover:bg-[#C24717] active:translate-y-0"
             >
               {contact.ctaLabel}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a
               href={`mailto:${contact.email}`}
@@ -39,11 +40,14 @@ export function SiteFooter() {
                 <a
                   href={profile.href}
                   target={profile.href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel={profile.href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                  rel={profile.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                   className="inline-flex items-center gap-2 border border-white/30 px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:border-ember hover:bg-ember"
                 >
                   {profile.label}
                   <span aria-hidden="true">↗</span>
+                  {!profile.href.startsWith('mailto:') && (
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  )}
                 </a>
               </li>
             ))}
