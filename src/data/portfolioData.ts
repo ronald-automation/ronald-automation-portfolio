@@ -300,6 +300,12 @@ export interface FaqItem {
 export const faq = {
   eyebrow: '07 / FAQ',
   heading: 'Questions Before a Discovery Call',
+  ctaCard: {
+    heading: 'Still Have Questions?',
+    body: 'Book a 20-minute discovery call — no pressure, just a practical conversation about whether automation fits.',
+    ctaLabel: 'Book a Discovery Call',
+    ctaHref: CALENDLY_URL,
+  },
   items: [
     {
       question: 'Are these live client systems or sandbox builds?',

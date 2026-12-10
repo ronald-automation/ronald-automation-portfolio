@@ -8,7 +8,7 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
     >
       <div className="shell py-16 md:py-24 lg:py-28">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-16">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-14 min-[1680px]:grid-cols-[minmax(0,1fr)_460px]">
           <div>
             <div className="mb-7 flex items-center gap-3">
               <span className="h-2.5 w-2.5 shrink-0 bg-ember" aria-hidden="true" />
@@ -56,24 +56,32 @@ export function HeroSection() {
 
           <aside className="hidden lg:block" aria-label="Example automation run">
             <div className="border border-ink bg-white shadow-offset-ember">
-              <div className="flex items-center justify-between gap-3 border-b border-ink px-4 py-3">
-                <span className="mono-label text-[10px] text-ink/70">{hero.runLog.title}</span>
-                <span className="flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.14em] text-ember">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
+              <div className="flex items-center justify-between gap-3 border-b border-ink px-4 py-3 lg:px-5 lg:py-4">
+                <span className="mono-label text-[10px] text-ink/70 lg:text-[11px]">
+                  {hero.runLog.title}
+                </span>
+                <span className="flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.14em] text-ember lg:gap-2 lg:text-[11px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-ember lg:h-2 lg:w-2" aria-hidden="true" />
                   LIVE
                 </span>
               </div>
 
               <ol className="divide-y divide-grid">
                 {hero.runLog.steps.map((step) => (
-                  <li key={step.number} className="flex items-start gap-3 px-4 py-3.5">
-                    <span className="mt-0.5 font-mono text-[10px] text-ink/40">{step.number}</span>
+                  <li key={step.number} className="flex items-start gap-3 px-4 py-3.5 lg:gap-4 lg:px-5 lg:py-[18px]">
+                    <span className="mt-0.5 font-mono text-[10px] text-ink/40 lg:text-[11px]">
+                      {step.number}
+                    </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-bold leading-tight text-ink">{step.label}</p>
-                      <p className="mt-1 text-[12px] leading-snug text-ink/60">{step.detail}</p>
+                      <p className="text-[13px] font-bold leading-tight text-ink lg:text-[14px]">
+                        {step.label}
+                      </p>
+                      <p className="mt-1 text-[12px] leading-snug text-ink/60 lg:text-[13px]">
+                        {step.detail}
+                      </p>
                     </div>
                     <span
-                      className={`mt-0.5 border px-1.5 py-0.5 font-mono text-[9px] tracking-[0.1em] ${
+                      className={`mt-0.5 border px-1.5 py-0.5 font-mono text-[9px] tracking-[0.1em] lg:px-2 lg:py-1 lg:text-[10px] ${
                         step.mode === 'HUMAN'
                           ? 'border-ember bg-ember text-white'
                           : 'border-ink/25 bg-canvas text-ink/60'
@@ -85,7 +93,7 @@ export function HeroSection() {
                 ))}
               </ol>
 
-              <p className="mono-label border-t border-ink bg-canvas px-4 py-3 text-[9px] text-ink/55">
+              <p className="mono-label border-t border-ink bg-canvas px-4 py-3 text-[9px] text-ink/55 lg:px-5 lg:py-3.5 lg:text-[10px]">
                 {hero.runLog.footer}
               </p>
             </div>
