@@ -1,9 +1,15 @@
+export const CALENDLY_URL = 'https://calendly.com/ronaldjames-montebon-va/discoverycall'
+export const UPWORK_URL = 'https://www.upwork.com/freelancers/~011fafc5bcee22906e'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/ronald-james-montebona1776a331'
+export const ONLINEJOBS_URL = 'https://www.onlinejobs.ph/jobseekers/info/5429997'
+export const EMAIL_ADDRESS = 'ronaldjames.montebon.va@gmail.com'
+
 export const site = {
   monogram: 'RJM',
   name: 'Ronald James Montebon',
   role: 'AI Automation Specialist',
-  email: 'ronaldjames.montebon.va@gmail.com',
-  bookingHref: '#contact',
+  email: EMAIL_ADDRESS,
+  bookingHref: CALENDLY_URL,
 }
 
 export interface NavItem {
@@ -31,7 +37,7 @@ export const hero = {
     "Your business doesn't need more tools. It needs the work you already do to run itself—accurately.",
   subheadline:
     'Virtual Assistants are essential, but repetitive, compounding admin still invites human error and pulls founders away from revenue and key relationships. I combine deterministic automations with rule-bound AI agents to eliminate controllable mistakes—complete with human-in-the-loop approvals so edge cases never break your operations.',
-  primaryCta: { label: 'Book a Discovery Call', href: '#contact' },
+  primaryCta: { label: 'Book a Discovery Call', href: CALENDLY_URL },
   secondaryCta: { label: 'Explore 6 Automated Systems →', href: '#projects' },
   capabilityLabel: 'TOOLING',
   capabilities: ['n8n', 'Make.com', 'Zapier', 'GoHighLevel & APIs'],
@@ -153,11 +159,173 @@ export const approach = {
 }
 
 export const contact = {
-  eyebrow: 'CONTACT',
-  heading: 'Book a Discovery Call',
-  body: 'Bring one workflow that keeps breaking. We will map the trigger, the rules and the exact point where a human must approve.',
+  eyebrow: '08 / CONTACT',
+  heading: 'Have a process that feels slower or messier than it should be?',
+  body: 'Send a quick overview or book a 20-minute discovery call—no pressure, just a practical conversation about whether automation fits.',
   ctaLabel: 'Book a Discovery Call',
-  note: 'Reply within one business day.',
+  ctaHref: CALENDLY_URL,
+  profiles: [
+    { label: 'Upwork', href: UPWORK_URL },
+    { label: 'OnlineJobs.ph', href: ONLINEJOBS_URL },
+    { label: 'LinkedIn', href: LINKEDIN_URL },
+    { label: 'Gmail', href: `mailto:${EMAIL_ADDRESS}` },
+  ],
+  email: EMAIL_ADDRESS,
+}
+
+export interface Service {
+  number: string
+  title: string
+  summary: string
+  includes: string[]
+  ctaLabel: string
+  ctaHref: string
+}
+
+export const services = {
+  eyebrow: '03 / SERVICES',
+  heading: 'Three Ways to Work Together',
+  lead: 'Start with a clear map, a single build, or a full operations system. Every model fixes the scope before the build starts, so there are no surprise changes.',
+  items: [
+    {
+      number: '01',
+      title: 'Workflow & Bottleneck Audit',
+      summary: 'Map how work moves today and find the exact steps that cost time or invite errors.',
+      includes: [
+        'Process mapping',
+        'Edge-case audit',
+        'Tool stack plan',
+        'Fixed-scope blueprint',
+      ],
+      ctaLabel: 'Book an Audit Call',
+      ctaHref: CALENDLY_URL,
+    },
+    {
+      number: '02',
+      title: 'Single-Process Automation Build',
+      summary:
+        'End-to-end build in n8n, Make.com, Zapier, or GoHighLevel with approval gates, stress testing, and documentation.',
+      includes: [
+        'Approval gates on risky steps',
+        'Stress testing with edge cases',
+        'Written documentation',
+        'Recorded handoff walkthrough',
+      ],
+      ctaLabel: 'Scope a Build',
+      ctaHref: CALENDLY_URL,
+    },
+    {
+      number: '03',
+      title: 'Multi-System Operations Architecture',
+      summary:
+        'Full backend integration across CRM, payments, fulfillment, databases, and AI agents with Slack exception alerts and team training.',
+      includes: [
+        'CRM, payments, fulfillment and database sync',
+        'AI agents with rule-bound limits',
+        'Slack exception alerts',
+        'Team training and runbooks',
+      ],
+      ctaLabel: 'Plan a System',
+      ctaHref: CALENDLY_URL,
+    },
+  ] as Service[],
+}
+
+export interface ProcessStep {
+  number: string
+  title: string
+  detail: string
+}
+
+export const process = {
+  eyebrow: '05 / PROCESS',
+  heading: 'How I Work',
+  lead: 'Five steps from first call to a system your team can run without me.',
+  steps: [
+    {
+      number: '01',
+      title: 'Discovery & Rules Mapping',
+      detail: 'We walk through the current process, the tools and the rules that live in people’s heads.',
+    },
+    {
+      number: '02',
+      title: 'Confirmed Blueprint',
+      detail: 'You get the trigger, the steps, the approval points and the fixed scope in writing before the build.',
+    },
+    {
+      number: '03',
+      title: 'Jargon-Free Updates',
+      detail: 'Short progress notes in plain language, with what works, what is next and what needs your call.',
+    },
+    {
+      number: '04',
+      title: 'Edge-Case Stress Testing',
+      detail: 'I run bad data, missing fields, duplicates and odd replies through the flow before it goes live.',
+    },
+    {
+      number: '05',
+      title: 'Documentation & Team Handoff',
+      detail: 'A written runbook, recordings and a walkthrough, so your team owns the system after launch.',
+    },
+  ] as ProcessStep[],
+}
+
+export const about = {
+  eyebrow: '06 / ABOUT',
+  heading: 'Built by Someone Who Has Managed Real Operations Under Pressure',
+  body: 'Before building end-to-end automation systems in n8n, Make.com, and Zapier, I spent 2 years and 7 months in customer service—advancing to Subject Matter Expert (SME) and Shift Lead. Managing live queues taught me where operational handoffs quietly fail: missing form fields, duplicate customer replies, mismatched records, and customers stuck in edge cases nobody mapped. Today, I design every workflow around those exact failure points before a single live customer touches it.',
+  monogram: 'RJM',
+  headshotSrc: '/images/headshot.webp',
+  stackLabel: 'CORE STACK',
+  stack: [
+    'n8n',
+    'Make.com',
+    'Zapier',
+    'GoHighLevel',
+    'HubSpot',
+    'Airtable',
+    'Supabase',
+    'Google Apps Script',
+    'Vapi',
+    'APIs/Webhooks',
+  ],
+}
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+export const faq = {
+  eyebrow: '07 / FAQ',
+  heading: 'Questions Before a Discovery Call',
+  items: [
+    {
+      question: 'Are these live client systems or sandbox builds?',
+      answer:
+        'All six case studies are complete, end-to-end architectures tested in sandbox/staging environments (e.g. QuickBooks, Square, EasyPost sandboxes) using realistic business rules and edge cases.',
+    },
+    {
+      question: 'How do you prevent AI hallucination or wrong messages to customers?',
+      answer:
+        'Every AI step is constrained by business rules, structured JSON validation, and human-in-the-loop checkpoints — confidence thresholds (≥80% for invoices), Gmail draft-only modes, Slack escalation for sensitive cases.',
+    },
+    {
+      question: 'Who owns the workflows, API keys, and accounts?',
+      answer:
+        'You retain 100% ownership, built in your own n8n/Make/Zapier/GHL workspace with your credentials, with documentation so your team is never locked in.',
+    },
+    {
+      question: 'Does this work with GoHighLevel even though the case studies use HubSpot/Airtable?',
+      answer:
+        'Yes — CRM logic (dedup, pipeline stages, webhook triggers, follow-ups) transfers via native triggers, custom webhooks, and API calls.',
+    },
+    {
+      question: 'What happens if a workflow breaks or an API changes?',
+      answer:
+        "Error-handling branches plus Slack/email failure alerts, so issues don't fail silently. Optional post-handoff maintenance retainers available.",
+    },
+  ] as FaqItem[],
 }
 
 export type StepType = 'trigger' | 'action' | 'ai' | 'human' | 'data'
