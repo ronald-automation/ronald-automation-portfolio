@@ -1,0 +1,91 @@
+import { hero } from '../data/portfolioData'
+
+export function HeroSection() {
+  return (
+    <section
+      id="hero"
+      className="dot-grid border-b border-ink/15 bg-canvas"
+      aria-labelledby="hero-heading"
+    >
+      <div className="shell py-16 md:py-24 lg:py-28">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-16">
+          <div>
+            <div className="mb-7 flex items-center gap-3">
+              <span className="h-2.5 w-2.5 shrink-0 bg-ember" aria-hidden="true" />
+              <p className="mono-label text-ink/65">{hero.kicker}</p>
+            </div>
+
+            <h1
+              id="hero-heading"
+              className="max-w-3xl text-[2.05rem] font-extrabold leading-[1.14] tracking-[-0.02em] text-ink sm:text-[2.75rem] lg:text-[3.25rem]"
+            >
+              {hero.headline}
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base leading-[1.7] text-ink/75 md:text-[17px]">
+              {hero.subheadline}
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <a href={hero.primaryCta.href} className="btn-primary">
+                {hero.primaryCta.label}
+              </a>
+              <a href={hero.secondaryCta.href} className="btn-secondary">
+                {hero.secondaryCta.label}
+              </a>
+            </div>
+
+            <div className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-3 border-t border-ink/20 pt-6">
+              <span className="mono-label mr-1 text-ink/45">{hero.capabilityLabel}</span>
+              {hero.capabilities.map((tool) => (
+                <span
+                  key={tool}
+                  className="inline-flex items-center border border-ink bg-white px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] text-ink"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <aside className="hidden lg:block" aria-label="Example automation run">
+            <div className="border border-ink bg-white shadow-offset-ember">
+              <div className="flex items-center justify-between gap-3 border-b border-ink px-4 py-3">
+                <span className="mono-label text-[10px] text-ink/70">{hero.runLog.title}</span>
+                <span className="flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.14em] text-ember">
+                  <span className="h-1.5 w-1.5 rounded-full bg-ember" aria-hidden="true" />
+                  LIVE
+                </span>
+              </div>
+
+              <ol className="divide-y divide-grid">
+                {hero.runLog.steps.map((step) => (
+                  <li key={step.number} className="flex items-start gap-3 px-4 py-3.5">
+                    <span className="mt-0.5 font-mono text-[10px] text-ink/40">{step.number}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[13px] font-bold leading-tight text-ink">{step.label}</p>
+                      <p className="mt-1 text-[12px] leading-snug text-ink/60">{step.detail}</p>
+                    </div>
+                    <span
+                      className={`mt-0.5 border px-1.5 py-0.5 font-mono text-[9px] tracking-[0.1em] ${
+                        step.mode === 'HUMAN'
+                          ? 'border-ember bg-ember text-white'
+                          : 'border-ink/25 bg-canvas text-ink/60'
+                      }`}
+                    >
+                      {step.mode}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <p className="mono-label border-t border-ink bg-canvas px-4 py-3 text-[9px] text-ink/55">
+                {hero.runLog.footer}
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )
+}
