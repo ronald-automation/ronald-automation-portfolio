@@ -20,12 +20,19 @@ December 10, 2026 — Prompt 3 built (services, process, about, FAQ, contact).
 - `ServicesSection.tsx` (`#services`, 3 numbered engagement cards), `ProcessSection.tsx` (`#process`, 5-step tracker, horizontal on desktop and vertical on mobile), `AboutSection.tsx` (`#about`, bordered portrait frame with the headshot at `/images/headshot.webp` and stack badges), `FaqSection.tsx` (`#faq`, 5-item accordion, one item open at a time).
 - `SiteFooter.tsx` (`#contact`): navy band with the Calendly CTA and the Upwork, OnlineJobs.ph, LinkedIn and Gmail profile links. All URLs live at the top of `portfolioData.ts` (`CALENDLY_URL`, `UPWORK_URL`, `LINKEDIN_URL`, `ONLINEJOBS_URL`, `EMAIL_ADDRESS`).
 - `ProjectsSection.tsx` + `ProjectCard.tsx` + `ProjectDrawer.tsx`: `#projects` with 6 cards on the dot grid, 6 filter pills, and a slide-over drawer (full-screen on mobile) with stack tabs, real workflow diagram images and a click-to-zoom lightbox. The cards show the system number, stack and benchmark; the drawer shows the system number, stack, tabs and lightbox.
-- Every outbound link (Calendly, Upwork, OnlineJobs.ph, LinkedIn) opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"`, and carries a screen-reader-only "(opens in a new tab)" note. Internal anchors, the mailto link and the PDF download stay in the same tab. All URLs still come from the constants in `portfolioData.ts`.
+- External links that already carry `target="_blank"`, `rel="noopener noreferrer"` and an `sr-only` "(opens in a new tab)" note:
+  - Header: "Book a Discovery Call" on desktop, and the same button in the mobile menu.
+  - Hero: "Book a Discovery Call" primary CTA.
+  - Services: "Book an Audit Call", "Scope a Build" and "Plan a System".
+  - Footer: the navy "Book a Discovery Call" CTA, and the Upwork, OnlineJobs.ph and LinkedIn profile buttons.
+  - All of these use `CALENDLY_URL`, `UPWORK_URL`, `LINKEDIN_URL` or `ONLINEJOBS_URL`; no URL is typed in a component.
+- Same tab on purpose: the `#hero`, `#projects`, `#services`, `#process` and `#faq` anchors, the `mailto:` links (footer email text and the Gmail profile button), and the drawer's "Download Full Case Study PDF" (it has `download`).
+- No code uses `window.open` or `window.location` for links.
 - All six systems, diagram images, guardrails and modeled benchmarks live in `projects` in `portfolioData.ts`. The `images` array lists each diagram page with its own tab label. Page numbers can skip (Lumina has no page 3), so every entry names its page.
 - `npm run build` passes (tsc + vite).
 
 ## Next exact step
-Publish the site, then proofread the copy on the live page.
+Run the pre-publish self-check: proofread the copy, view the headshot, open the PDF, open each project drawer, click each CTA once, then publish.
 
 ## Known issues / half-finished bits
 - Nav links `#services`, `#process`, `#faq` now point at real sections.
