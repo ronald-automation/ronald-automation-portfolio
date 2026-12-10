@@ -1,13 +1,16 @@
 import { process } from '../data/portfolioData'
+import { DotGridLayer } from './DotGridLayer'
 
 export function ProcessSection() {
   return (
     <section
       id="process"
-      className="dot-grid border-b border-grid bg-canvas"
+      className="relative overflow-hidden border-b border-grid bg-canvas"
       aria-labelledby="process-heading"
     >
-      <div className="shell py-16 md:py-24">
+      <DotGridLayer />
+
+      <div className="shell relative z-10 py-16 md:py-24">
         <p className="mono-label text-ink/45">{process.eyebrow}</p>
 
         <h2

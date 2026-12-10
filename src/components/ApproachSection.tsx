@@ -1,35 +1,54 @@
+import type { CSSProperties } from 'react'
 import { approach } from '../data/portfolioData'
 import type { ApproachKey } from '../data/portfolioData'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import { MarginLines } from './MarginLines'
 
 const columnOrder: ApproachKey[] = ['manual', 'bot', 'engineered']
 
 export function ApproachSection() {
+  const revealRef = useScrollReveal<HTMLDivElement>()
+
   return (
     <section
       id="approach"
-      className="border-b border-grid bg-white"
+      className="relative border-b border-grid bg-white"
       aria-labelledby="approach-heading"
     >
-      <div className="shell py-16 md:py-24">
-        <p className="mono-label text-ink/45">{approach.eyebrow}</p>
+      <div ref={revealRef} className="shell relative py-16 md:py-24">
+        <MarginLines />
+
+        <p className="mono-label text-ink/45" data-reveal>
+          {approach.eyebrow}
+        </p>
 
         <div className="mt-4 grid gap-5 lg:grid-cols-2 lg:items-start lg:gap-16">
           <h2
             id="approach-heading"
             className="max-w-3xl text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
+            data-reveal
+            style={{ '--reveal-delay': '60ms' } as CSSProperties}
           >
             {approach.heading}
           </h2>
 
-          <p className="max-w-2xl text-base leading-[1.7] text-ink/70">{approach.lead}</p>
+          <p
+            className="max-w-2xl text-base leading-[1.7] text-ink/70"
+            data-reveal
+            style={{ '--reveal-delay': '120ms' } as CSSProperties}
+          >
+            {approach.lead}
+          </p>
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3 md:gap-4">
-          {columnOrder.map((key) => {
+          {columnOrder.map((key, index) => {
             const column = approach.columns.find((item) => item.key === key)!
             return (
               <article
                 key={column.key}
+                data-reveal
+                style={{ '--reveal-delay': `${180 + index * 90}ms` } as CSSProperties}
                 className={`flex flex-col bg-white ${
                   column.recommended
                     ? 'border border-ink shadow-offset-ember'

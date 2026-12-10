@@ -1,15 +1,22 @@
+import type { CSSProperties } from 'react'
 import { about } from '../data/portfolioData'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import { MarginLines } from './MarginLines'
 
 export function AboutSection() {
+  const revealRef = useScrollReveal<HTMLDivElement>()
+
   return (
     <section
       id="about"
-      className="border-b border-grid bg-white"
+      className="relative border-b border-grid bg-white"
       aria-labelledby="about-heading"
     >
-      <div className="shell py-16 md:py-24">
+      <div ref={revealRef} className="shell relative py-16 md:py-24">
+        <MarginLines />
+
         <div className="grid gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-start lg:gap-16">
-          <div>
+          <div data-reveal>
             <div className="relative border border-ink bg-canvas shadow-offset-ember">
               <span
                 className="absolute left-0 top-0 h-3 w-3 border-b border-r border-ink bg-ember"
@@ -29,7 +36,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div>
+          <div data-reveal style={{ '--reveal-delay': '120ms' } as CSSProperties}>
             <p className="mono-label text-ink/45">{about.eyebrow}</p>
             <h2
               id="about-heading"

@@ -1,7 +1,7 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 10, 2026 — Hero dot-grid pulse replaced by a directional scan sweep; build log consolidated to match the live site.
+December 10, 2026 — Scan sweep extended to every dot-grid section; one-time scroll reveals on the white sections; animated margin accent lines.
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning
@@ -12,6 +12,7 @@ December 10, 2026 — Hero dot-grid pulse replaced by a directional scan sweep; 
 - [x] Published on Freebuff Sites and proofread
 - [x] Layout refinement round (width step, two-column Approach, About, hero run-log card, FAQ booking card)
 - [x] Hero dot-grid scan sweep (decorative, reduced-motion aware)
+- [x] Sweep on all dot-grid sections, scroll reveals on white sections, margin accent lines
 
 ## Stack and structure
 - Vite + React 18 + TypeScript + Tailwind 3, one page at `/`.
@@ -52,6 +53,16 @@ December 10, 2026 — Hero dot-grid pulse replaced by a directional scan sweep; 
 - Mask-only animation on a `pointer-events: none`, `aria-hidden` layer, so no layout shift, no pointer interference and minimal repaint.
 - `prefers-reduced-motion: reduce` sets `display: none` on the sweep layer, so the hero shows the plain static grid, the grid layer is forced to `transform: none`, and the scroll listener is skipped.
 
+### Motion round: sweep on every dot-grid section, white-section reveals, margin lines
+- Sections that use the dot grid, from `docs/BLUEPRINT.md` Section 1: `#hero`, `#projects`, `#process`. All three now render the same shared `DotGridLayer` component (`src/components/DotGridLayer.tsx`): one static grid, plus the masked darker copy that the soft 190px diagonal band reveals. Band travels bottom-right to top-left over 8s, linear, endless. One implementation, used three times.
+- The solid-white reading sections stay animation-free in the background: `#approach`, `#services`, `#about`, `#faq`. They no longer carry the `dot-grid` class, so no dots and no sweep there. The contact footer is navy and also has no sweep.
+- Hero-only parallax is unchanged and still hero-only: the `parallax` prop on `DotGridLayer` adds the 80px overhang and the 0.5x, 70px-capped scroll shift. The other two sections draw a flat, stationary grid.
+- Sweeps pause while their section is off-screen: one IntersectionObserver per section sets `animation-play-state`. At the top only the hero sweep runs; at `#process` only that one runs.
+- Scroll reveals (`src/hooks/useScrollReveal.ts`): every `[data-reveal]` element inside a white section fades and rises 20px into place, once, when about 20% of it enters the viewport. Elements taller than 80% of the viewport reveal on first contact. Each element is unobserved after its reveal, so scrolling up and back down never replays it. Stagger: 60-120ms for heading and lead, 90-100ms between comparison cards, the three service cards and the five FAQ rows, and 280ms for the FAQ booking card. The reveal is a CSS animation, not a transition, so the service card hover lift keeps its own 150ms timing after the reveal ends.
+- Margin accent lines (`src/components/MarginLines.tsx`): one 2px ember line per side gutter of each white section, placed 20px outside the shell so it never crosses the content, and shown only from 1400px wide where the gutter exists. The line sits at 20% ember opacity at rest. An 88px soft ember pulse travels top to bottom every 5s, clipped to the line, with the right line offset half a cycle so the two sides do not flash together. The pulse moves by `transform` on a full-height wrapper, so it stays on the compositor and does not repaint the section.
+- Reduced motion: `display: none` on every `.sweep-dots` and every `.margin-line-pulse`, and `[data-reveal]` is forced to `opacity: 1` with no animation. Content shows in its final state at once.
+- All three effects live on `pointer-events: none`, `aria-hidden="true"` layers, or on decorative opacity only, so no interactive element, click target or layout box changes.
+
 ### Links and behavior
 - New-tab links carry `target="_blank"`, `rel="noopener noreferrer"` and an `sr-only` "(opens in a new tab)" note: header CTA (desktop and mobile menu), hero primary CTA, 3 Services buttons, the FAQ booking button, the footer CTA and the Upwork, OnlineJobs.ph and LinkedIn buttons.
 - Same-tab on purpose: `#hero`, `#projects`, `#services`, `#process`, `#about`, `#faq` anchors, both `mailto:` links, and the drawer's "Download Full Case Study PDF" (it has `download`).
@@ -67,6 +78,12 @@ December 10, 2026 — Hero dot-grid pulse replaced by a directional scan sweep; 
 - Live checks: filters match the blueprint counts; all external links open a new tab with the right `target`/`rel`; anchors and both `mailto:` links stay in the same tab; all 6 drawers open, close, and their tab labels match Section 4; every tab image loads; the lightbox opens and closes; the modeled-estimate label shows in every drawer; the PDF and headshot return 200; no console errors; no sideways scroll at 390px or 768px.
 - About, nav and hero-card checks: at 390/768/1440/1680/1920 the Core Stack sits in the right column under the paragraph; the headshot renders 418×523 at 1440/1680/1920; the run-log card fills its column with 0px gaps; "About" scrolls to `#about` on desktop and in the mobile menu.
 - FAQ card checks: beside the accordion at 1440 and 1920, below it at 768 and 390; button opens `https://calendly.com/ronaldjames-montebon-va/discovery-call` in a new tab.
+- Motion round checks at 1440px on the live site (deployment `dep-3eae524b-motion-round-20261210-3`): three `.dot-grid-layer` elements exist, for `#hero`, `#projects` and `#process`, and none in the four white sections. Stills of `#projects` 2s apart show the lit band at the top-left corner, then centre-right.
+- Reveal checks: at page load 0 of 22 revealed elements are visible (opacity 0); after scrolling, all 22 are at opacity 1. An `animationstart` counter recorded exactly one start per element (22 total) across a full scroll down, back to the top and down again, so nothing replays.
+- Margin line checks: three stills of the `#services` left gutter 1.4s apart put the pulse at 666px, 155px and 508px down an 815px line. The lines are hidden below 1400px wide (`display: none` at 390px), and the page has no sideways scroll at 390px.
+- Reduced motion emulated across all three effects: 3 sweep layers `display: none`, 8 pulses `display: none`, all 22 reveal elements at opacity 1, and `document.getAnimations().length` is 0. The hero grid layer stays at `transform: none` after scrolling.
+- Parallax unchanged: `matrix(1, 0, 0, 1, 0, 60)` at 120px of scroll. No console errors and no failed requests during a full load, scroll to `#faq` and back. Cumulative layout shift recorded 0.0001.
+- Frame timing: 16.7ms per frame with all animations paused, 23-31ms while scrolling with the sweep and pulses running in this cloud browser. The numbers vary run to run on the shared VM, and no CSS change (layer promotion, containment, `will-change`) moved them.
 - Sweep checks at 1440px on the live site: four stills taken at 0, 2, 4 and 6 seconds of the 8-second loop show the lit band at the top-left corner, then the left/centre, then centre-right, then the bottom-right corner. `mask-position` read 86%, 65%, 40% and 15% at those shots. No console errors, no failed requests, hero height 914.9px before and after, about 16.8ms per frame while scrolling. Parallax still reads `translate3d(0, 60px, 0)` at 120px of scroll. With reduced motion emulated the sweep layer is `display: none`, 0 running animations, and the grid layer keeps `transform: none` after scrolling.
 
 ## Next exact step

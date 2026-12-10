@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { projectFilters, projects } from '../data/portfolioData'
 import { ProjectCard } from './ProjectCard'
 import { ProjectDrawer } from './ProjectDrawer'
+import { DotGridLayer } from './DotGridLayer'
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<string>('All')
@@ -19,10 +20,12 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="dot-grid border-b border-grid bg-canvas"
+      className="relative overflow-hidden border-b border-grid bg-canvas"
       aria-labelledby="projects-heading"
     >
-      <div className="shell py-16 md:py-24">
+      <DotGridLayer />
+
+      <div className="shell relative z-10 py-16 md:py-24">
         <p className="mono-label text-ink/45">04 / Systems</p>
 
         <h2

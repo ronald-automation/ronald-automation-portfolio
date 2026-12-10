@@ -44,14 +44,18 @@
     background-size: 20px 20px;
   }
 
-  /* Shifting copy of the static hero grid. Sits behind the content. */
+  /* Static grid for every dot-grid section. Sits behind the content. */
   .dot-grid-layer {
-    @apply pointer-events-none absolute inset-x-0 z-0;
-    top: -80px;
-    bottom: -80px;
+    @apply pointer-events-none absolute inset-0 z-0;
     background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
     background-size: 20px 20px;
     transform: translate3d(0, 0, 0);
+  }
+
+  /* Hero only: 80px overhang, so the slow parallax shift never shows an edge. */
+  .dot-grid-layer--parallax {
+    top: -80px;
+    bottom: -80px;
   }
 
   /* Same grid, darker dots, but only visible inside a soft diagonal band.
@@ -80,6 +84,54 @@
     animation: dot-sweep 8s linear infinite;
   }
 
+  /* One thin accent line per side gutter of a white reading section.
+     Shown only where the shell leaves a real gutter. */
+  .margin-lines {
+    @apply pointer-events-none absolute inset-y-0 hidden;
+    left: -1.25rem;
+    right: -1.25rem;
+  }
+
+  .margin-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    overflow: hidden;
+    background-color: rgba(217, 83, 30, 0.2);
+  }
+
+  .margin-line--left {
+    left: 0;
+  }
+
+  .margin-line--right {
+    right: 0;
+  }
+
+  /* The travelling brightness. Long fades keep it a brief signal, not a glow.
+     The wrapper spans the line and only shifts on transform, so the pulse is
+     composited and the section does not repaint while it runs. */
+  .margin-line-pulse {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+    animation: margin-pulse 5s linear infinite;
+  }
+
+  .margin-line-pulse-core {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 88px;
+    background-image: linear-gradient(to bottom, transparent, #d9531e, transparent);
+  }
+
+  .margin-line--right .margin-line-pulse {
+    animation-delay: -2.5s;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -99,6 +151,54 @@
 
   .btn-secondary {
     @apply btn border-ink bg-white text-ink hover:-translate-y-0.5 hover:bg-canvas active:translate-y-0;
+  }
+}
+
+/* Right gutter already exists at this width, so the lines have room. */
+@media (min-width: 1400px) {
+  .margin-lines {
+    display: block;
+  }
+}
+
+/* Signal pulse runs top to bottom along the line, then restarts. */
+@keyframes margin-pulse {
+  from {
+    transform: translateY(-4%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(104%);
+    opacity: 0;
+  }
+}
+
+/* One-time scroll reveal. Opacity only at rest, so hover transforms on the
+   same element keep working after the animation ends. */
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  animation: reveal-in 620ms ease-out backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -140,5 +240,14 @@
 
   .dot-grid-layer {
     transform: none !important;
+  }
+
+  .margin-line-pulse {
+    display: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
   }
 }

@@ -1,21 +1,31 @@
 import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import { faq } from '../data/portfolioData'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import { MarginLines } from './MarginLines'
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const revealRef = useScrollReveal<HTMLDivElement>()
 
   return (
     <section
       id="faq"
-      className="border-b border-grid bg-white"
+      className="relative border-b border-grid bg-white"
       aria-labelledby="faq-heading"
     >
-      <div className="shell py-16 md:py-24">
-        <p className="mono-label text-ink/45">{faq.eyebrow}</p>
+      <div ref={revealRef} className="shell relative py-16 md:py-24">
+        <MarginLines />
+
+        <p className="mono-label text-ink/45" data-reveal>
+          {faq.eyebrow}
+        </p>
 
         <h2
           id="faq-heading"
           className="mt-4 max-w-3xl text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
+          data-reveal
+          style={{ '--reveal-delay': '60ms' } as CSSProperties}
         >
           {faq.heading}
         </h2>
@@ -28,7 +38,12 @@ export function FaqSection() {
               const buttonId = `faq-button-${index}`
 
               return (
-                <div key={item.question} className="border-b border-grid">
+                <div
+                  key={item.question}
+                  data-reveal
+                  style={{ '--reveal-delay': `${140 + index * 90}ms` } as CSSProperties}
+                  className="border-b border-grid"
+                >
                   <h3>
                     <button
                       id={buttonId}
@@ -66,6 +81,8 @@ export function FaqSection() {
 
           <aside
             aria-labelledby="faq-cta-heading"
+            data-reveal
+            style={{ '--reveal-delay': '280ms' } as CSSProperties}
             className="border border-ink bg-white shadow-offset-ember"
           >
             <div className="px-6 py-6">

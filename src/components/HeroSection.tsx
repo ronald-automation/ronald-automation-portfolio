@@ -1,35 +1,7 @@
-import { useEffect, useRef } from 'react'
 import { hero } from '../data/portfolioData'
+import { DotGridLayer } from './DotGridLayer'
 
 export function HeroSection() {
-  const gridLayerRef = useRef<HTMLDivElement>(null)
-
-  // Shift the hero grid slower than the page as it scrolls past. Runs only on
-  // scroll, one rAF per scroll burst, and not at all with reduced motion.
-  useEffect(() => {
-    const layer = gridLayerRef.current
-    if (!layer) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const offset = Math.max(-70, Math.min(70, window.scrollY * 0.5))
-      layer.style.transform = `translate3d(0, ${offset}px, 0)`
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    update()
-
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (frame) cancelAnimationFrame(frame)
-    }
-  }, [])
-
   return (
     <section
       id="hero"
@@ -37,10 +9,9 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
     >
       {/* Static grid plus a masked copy of it. A diagonal band in the mask
-          sweeps over the copy, so only the dots under the band read brighter. */}
-      <div ref={gridLayerRef} className="dot-grid-layer" aria-hidden="true">
-        <div className="sweep-dots" />
-      </div>
+          sweeps over the copy, so only the dots under the band read brighter.
+          The hero also shifts this grid slower than the page on scroll. */}
+      <DotGridLayer parallax />
 
       <div className="shell relative z-10 py-16 md:py-24 lg:py-28">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-14 min-[1680px]:grid-cols-[minmax(0,1fr)_460px]">

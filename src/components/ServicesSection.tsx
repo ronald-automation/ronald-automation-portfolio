@@ -1,28 +1,47 @@
+import type { CSSProperties } from 'react'
 import { services } from '../data/portfolioData'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import { MarginLines } from './MarginLines'
 
 export function ServicesSection() {
+  const revealRef = useScrollReveal<HTMLDivElement>()
+
   return (
     <section
       id="services"
-      className="border-b border-grid bg-white"
+      className="relative border-b border-grid bg-white"
       aria-labelledby="services-heading"
     >
-      <div className="shell py-16 md:py-24">
-        <p className="mono-label text-ink/45">{services.eyebrow}</p>
+      <div ref={revealRef} className="shell relative py-16 md:py-24">
+        <MarginLines />
+
+        <p className="mono-label text-ink/45" data-reveal>
+          {services.eyebrow}
+        </p>
 
         <h2
           id="services-heading"
           className="mt-4 max-w-3xl text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-ink md:text-[2.4rem]"
+          data-reveal
+          style={{ '--reveal-delay': '60ms' } as CSSProperties}
         >
           {services.heading}
         </h2>
 
-        <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink/70">{services.lead}</p>
+        <p
+          className="mt-5 max-w-2xl text-base leading-[1.7] text-ink/70"
+          data-reveal
+          style={{ '--reveal-delay': '120ms' } as CSSProperties}
+        >
+          {services.lead}
+        </p>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3 md:gap-4">
-          {services.items.map((service) => (
+          {services.items.map((service, index) => (
             <article
               key={service.number}
+              data-reveal
+              style={{ '--reveal-delay': `${220 + index * 100}ms` } as CSSProperties}
               className="flex flex-col border border-ink bg-white transition-transform hover:-translate-y-0.5"
             >
               <header className="flex items-baseline gap-3 border-b border-grid px-5 py-5">
