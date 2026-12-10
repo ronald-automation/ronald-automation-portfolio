@@ -7,7 +7,7 @@ December 10, 2026 — Prompt 3 built (services, process, about, FAQ, contact).
 - [x] Prompt 1 — Foundation, Theme & Positioning (header, hero, approach)
 - [x] Prompt 2 — Project Grid + Drawer (6 case studies, filters)
 - [x] Prompt 3 — Services, Process, About, FAQ, Contact
-- [ ] Image assets exported and placed in public/images/projects/
+- [x] Image assets exported and placed in public/images/projects/
 - [ ] Full PDF deck placed at public/Automation_Portfolio.pdf
 - [ ] Headshot added (optional, later)
 
@@ -19,17 +19,16 @@ December 10, 2026 — Prompt 3 built (services, process, about, FAQ, contact).
 - Components: `Header.tsx` (sticky, monogram RJM, 4-item nav, booking CTA, mobile menu), `HeroSection.tsx` (kicker, headline, subheadline, 2 CTAs, tool strip, example run-log card), `ApproachSection.tsx` (3-column comparison table).
 - `ServicesSection.tsx` (`#services`, 3 numbered engagement cards), `ProcessSection.tsx` (`#process`, 5-step tracker, horizontal on desktop and vertical on mobile), `AboutSection.tsx` (`#about`, bordered portrait frame with the headshot at `/images/headshot.webp` and stack badges), `FaqSection.tsx` (`#faq`, 5-item accordion, one item open at a time).
 - `SiteFooter.tsx` (`#contact`): navy band with the Calendly CTA and the Upwork, OnlineJobs.ph, LinkedIn and Gmail profile links. All URLs live at the top of `portfolioData.ts` (`CALENDLY_URL`, `UPWORK_URL`, `LINKEDIN_URL`, `ONLINEJOBS_URL`, `EMAIL_ADDRESS`).
-- `ProjectsSection.tsx` + `ProjectCard.tsx` + `ProjectDrawer.tsx`: `#projects` with 6 cards on the dot grid, 6 filter pills, and a slide-over drawer (full-screen on mobile) with stack tabs, schematic diagrams, click-to-zoom lightbox and the four sections. Tier badges are in `TierBadge.tsx`, diagrams in `WorkflowDiagram.tsx`.
-- All six systems, workflows, guardrails and modeled benchmarks live in `projects` in `portfolioData.ts`.
+- `ProjectsSection.tsx` + `ProjectCard.tsx` + `ProjectDrawer.tsx`: `#projects` with 6 cards on the dot grid, 6 filter pills, and a slide-over drawer (full-screen on mobile) with stack tabs, real workflow diagram images and a click-to-zoom lightbox. Tier badges are in `TierBadge.tsx`.
+- All six systems, diagram images, guardrails and modeled benchmarks live in `projects` in `portfolioData.ts`. The `images` array lists each diagram page with its own tab label. Page numbers can skip (Lumina has no page 3), so every entry names its page.
 - `npm run build` passes (tsc + vite).
 
 ## Next exact step
-Replace the schematic workflow diagrams with exported images when they are ready.
+Publish the site, then proofread the copy on the live page.
 
 ## Known issues / half-finished bits
 - Nav links `#services`, `#process`, `#faq` now point at real sections.
 - The drawer's "Download Full Case Study PDF" points at `/Automation_Portfolio.pdf`, which is now in `public/`.
-- Workflow diagrams are schematic placeholders built from data, not final exported diagram images.
 - FAQ questions and answers use the exact blueprint wording supplied for Prompt 3.
 - Contact is the navy band in `SiteFooter.tsx`, with a Calendly CTA and four profile links.
 - Filter tag assignment per project: still not confirmed as final.
