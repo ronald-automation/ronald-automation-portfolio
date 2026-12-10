@@ -24,7 +24,7 @@ Run Prompt 2: project grid + drawer for the 6 systems, and give `#projects` a re
 
 ## Known issues / half-finished bits
 - Nav links `#services`, `#process`, `#faq` and the hero CTA `#projects` have no target section yet. They land in Prompt 2 and Prompt 3.
-- Contact is a slim footer band only, with a placeholder email `hello@ronaldmontebon.com` and no calendar booking. Prompt 3 owns the real Contact section.
+- Contact is a slim footer band only, with a mailto CTA to `ronaldjames.montebon.va@gmail.com` and no calendar booking. Prompt 3 owns the real Contact section.
 - Filter tag assignment per project: still not confirmed as final.
 - HR Evaluation & Screening Assistant: still needs the decision on which 2 of 4 actions share one workflow.
 - Freebuff plan's exact session/usage limits: not documented anywhere — track manually per account.
