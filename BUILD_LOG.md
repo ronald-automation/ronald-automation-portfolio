@@ -1,7 +1,7 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 10, 2026 — Every new white plate and chip in `#hero`, `#projects` and `#process` now carries the site's 4px ember offset accent (`shadow-offset-ember`).
+December 11, 2026 — New Freebuff account/session. Repo synced to `main` at `1220f26` and the live site re-checked. Nothing changed in the code. The Vercel deploy is still the next step and needs the owner's Vercel account (no token is stored in this workspace).
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning
@@ -100,10 +100,18 @@ December 10, 2026 — Every new white plate and chip in `#hero`, `#projects` and
 - Ember accent checks on the live site (deployment `dep-3eae524b-ember-accent-20261210-1`): all 5 `#process` step cards, the `#process` and `#projects` header plates, the `#hero` intro plate, the `TOOLING` chip and the `Showing 6 of 6 systems` chip read the same computed shadow as the reference project card and hero run-log panel: `rgb(217, 83, 30) 4px 4px 0px 0px`. Stills of `#process` and `#hero` at 1440px show the accent on the right and bottom edges. Three `.sweep-dots` layers still present, layout shift at load 0, no console errors, and no sideways scroll or element past the viewport edge at 390px or 768px.
 - Sweep checks at 1440px on the live site: four stills taken at 0, 2, 4 and 6 seconds of the 8-second loop show the lit band at the top-left corner, then the left/centre, then centre-right, then the bottom-right corner. `mask-position` read 86%, 65%, 40% and 15% at those shots. No console errors, no failed requests, hero height 914.9px before and after, about 16.8ms per frame while scrolling. Parallax still reads `translate3d(0, 60px, 0)` at 120px of scroll. With reduced motion emulated the sweep layer is `display: none`, 0 running animations, and the grid layer keeps `transform: none` after scrolling.
 
+## Session note — December 11, 2026 (new Freebuff account)
+- Workspace was 16 commits behind `origin/main`; synced by fast-forward to `1220f26`. No branch held unmerged work.
+- `npm ci` and `npm run build` pass.
+- Re-checked on the dev build: the three `.sweep-dots` layers exist only in `#hero`, `#projects` and `#process` (hero running, the other two paused while off-screen); 22 `[data-reveal]` elements start hidden; 8 margin lines exist and are hidden below 1400px; the 5 `#process` step cards carry `shadow-offset-ember`; no sideways scroll at a 432px viewport.
+- `CALENDLY_URL` (`.../discovery-call`) loads the live 20-minute Discovery Call page. The old `.../discoverycall` path returns a Calendly 404.
+- Deploy blocked: this workspace has no `VERCEL_TOKEN`, no Netlify token and no Vercel CLI. The Vercel import must be started from the owner's Vercel account (see next step).
+
 ## Next exact step
-Publish via Vercel or Netlify (connect the GitHub repo), since Freebuff's own Publish button isn't the final destination. Repo: https://github.com/ronald-automation/ronald-automation-portfolio.
+Deploy to Vercel. Owner action first: sign in at vercel.com with GitHub, choose "Add New → Project", import `ronald-automation/ronald-automation-portfolio`, and confirm these settings: Framework preset Vite, Build command `npm run build`, Output directory `dist`, Install command `npm ci`, Node.js 20.x, no environment variables, no SPA rewrite. Then paste the live `*.vercel.app` URL here, re-run the Section 12 link and mobile checks on that URL, and replace the Freebuff live URL in this file.
 
 ## Known issues / open items
+- `docs/BLUEPRINT.md` Section 8 still lists the old `CALENDLY_URL` value (`.../discoverycall`), which returns a Calendly 404. The code constant (`.../discovery-call`) is the working one. The blueprint line needs correcting so the "matches Section 8" check stays true.
 - Freebuff plan's exact session/usage limits: not documented anywhere — track manually per account.
 - Doc share link for the Reference section: still blank, not yet inserted.
 
