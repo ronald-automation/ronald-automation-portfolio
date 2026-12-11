@@ -340,11 +340,11 @@ export interface ProjectImage {
   label: string
 }
 
-type ImagePage = [page: number, label: string]
+type ImagePage = [page: number, label: string, ext?: 'jpg' | 'png']
 
 export const projectImages = (slug: string, pages: ImagePage[]): ProjectImage[] =>
-  pages.map(([page, label]) => ({
-    src: `/images/projects/${slug}_page-${String(page).padStart(4, '0')}.jpg`,
+  pages.map(([page, label, ext]) => ({
+    src: `/images/projects/${slug}_page-${String(page).padStart(4, '0')}.${ext ?? 'jpg'}`,
     label,
   }))
 
@@ -480,9 +480,9 @@ export const projects: Project[] = [
     images: projectImages('3-hr-evaluation-screening-assistant', [
       [1, 'Overview'],
       [2, 'Full Workflow'],
-      [3, 'Receiving & Scoring'],
-      [4, 'Building the Questionnaire'],
-      [5, 'Screening & Booking'],
+      [3, 'Receiving & Scoring', 'png'],
+      [4, 'Building the Questionnaire', 'png'],
+      [5, 'Screening & Booking', 'png'],
     ]),
     number: '03',
     name: 'HR Evaluation & Screening Assistant',
@@ -595,7 +595,7 @@ export const projects: Project[] = [
       [8, 'Finishing & Billing the Balance'],
       [9, 'Paying & Shipping'],
       [10, 'Tracking Delivery'],
-      [11, 'Changing Shipping Details'],
+      [11, 'Changing Shipping Details', 'png'],
       [12, 'Cancellations & Refunds'],
       [13, 'Trello Board Sync'],
       [14, 'Archiving Delivered Orders'],
