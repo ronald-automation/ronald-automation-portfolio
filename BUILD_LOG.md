@@ -116,6 +116,9 @@ December 11, 2026 — Content-accuracy pass on two drawer texts (AI Receptionist
 - Re-published on Freebuff Sites under the new account. The old site `ronald-automation-portfolio-7njshi.freebuff.site` belongs to the previous account and cannot be updated from here, so the live URL is now `https://ronald-automation-portfolio-dstmz9.freebuff.site/`. `freebuff/worker.js` + `freebuff/manifest.json` are the static-asset deploy helper for Sites.
 - Checked on that live URL in a browser: both drawers show the new text, the three old phrases are absent, the PDF returns 200, and no console errors fired.
 
+## Session note — December 11, 2026 (diagram image corrections)
+- Replaced `2-ai-receptionist-voice-booking_page-0002.jpg` ("Checking Availability") and `_page-0006.jpg` ("Call Results") with the corrected diagrams from the owner: new node labels on 0002, and 0006 now reads "Saving the call results" with the Airtable summary line.
+
 ## Next exact step
 Deploy to Vercel. Owner action first: sign in at vercel.com with GitHub, choose "Add New → Project", import `ronald-automation/ronald-automation-portfolio`, and confirm these settings: Framework preset Vite, Build command `npm run build`, Output directory `dist`, Install command `npm ci`, Node.js 20.x, no environment variables, no SPA rewrite. Then paste the live `*.vercel.app` URL here, re-run the Section 12 link and mobile checks on that URL, and replace the Freebuff live URL in this file.
 
