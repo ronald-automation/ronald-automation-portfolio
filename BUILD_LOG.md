@@ -1,7 +1,7 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 11, 2026 — New Freebuff account/session. Repo synced to `main` at `1220f26` and the live site re-checked. Nothing changed in the code. The Vercel deploy is still the next step and needs the owner's Vercel account (no token is stored in this workspace).
+December 11, 2026 — Content-accuracy pass on two drawer texts (AI Receptionist Call Results step, HR rejection wording). `npm run build` passes and the new text was checked in the dev build. The Vercel deploy is still open and needs the owner's Vercel account.
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning
@@ -106,6 +106,13 @@ December 11, 2026 — New Freebuff account/session. Repo synced to `main` at `12
 - Re-checked on the dev build: the three `.sweep-dots` layers exist only in `#hero`, `#projects` and `#process` (hero running, the other two paused while off-screen); 22 `[data-reveal]` elements start hidden; 8 margin lines exist and are hidden below 1400px; the 5 `#process` step cards carry `shadow-offset-ember`; no sideways scroll at a 432px viewport.
 - `CALENDLY_URL` (`.../discovery-call`) loads the live 20-minute Discovery Call page. The old `.../discoverycall` path returns a Calendly 404.
 - Deploy blocked: this workspace has no `VERCEL_TOKEN`, no Netlify token and no Vercel CLI. The Vercel import must be started from the owner's Vercel account (see next step).
+
+## Session note — December 11, 2026 (content-accuracy fix)
+- AI Receptionist drawer, step 5 "Log the outcome" (the Call Results step): the detail now reads "After the call, the session's information and summary are saved in Airtable for further review." The step that the brief quoted ("During every call, unresponsive callers are reminded right away...") does not exist anywhere in the repo; step 5 is the Call Results step and was the only match in intent.
+- HR drawer: step 3 is now "Shortlist or flag for review", with the note that candidates below the line are marked rejected in Airtable but no rejection email is sent automatically. The guardrails bullet now says the rejected status is recorded internally and no automated rejection message reaches a candidate.
+- The HR "Full Workflow" diagram confirms the behavior: the false branch of "Applicant a Potential Hire?" goes to an Airtable `Rejected` (update: record) node, and that branch has no email node.
+- No other copy implied that rejection never happens. The HR summary and benchmark only mention shortlisted candidates and recruiter review, which stays true.
+- `docs/BLUEPRINT.md` Section 4 gained the two canonical lines: the Call Results copy, and a rejection-wording rule that bans "never reject" / "no automated rejection is sent" / "the system never sends a rejection".
 
 ## Next exact step
 Deploy to Vercel. Owner action first: sign in at vercel.com with GitHub, choose "Add New → Project", import `ronald-automation/ronald-automation-portfolio`, and confirm these settings: Framework preset Vite, Build command `npm run build`, Output directory `dist`, Install command `npm ci`, Node.js 20.x, no environment variables, no SPA rewrite. Then paste the live `*.vercel.app` URL here, re-run the Section 12 link and mobile checks on that URL, and replace the Freebuff live URL in this file.

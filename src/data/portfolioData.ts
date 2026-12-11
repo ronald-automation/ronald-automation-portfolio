@@ -461,7 +461,7 @@ export const projects: Project[] = [
       {
         title: 'Log the outcome',
         detail:
-          'Call Results writes the summary, transcript link and disposition to Airtable, and flags anything that needs staff.',
+          "After the call, the session's information and summary are saved in Airtable for further review.",
       },
       {
         title: 'Hand off edge cases',
@@ -504,9 +504,9 @@ export const projects: Project[] = [
           'The AI scores fit on the same fixed rubric for every candidate and writes the score with short evidence notes.',
       },
       {
-        title: 'Shortlist, never reject',
+        title: 'Shortlist or flag for review',
         detail:
-          'Candidates above the line go to Airtable for recruiter review. No automated rejection is sent.',
+          'Candidates above the line go to Airtable for recruiter review. Candidates below the line are marked rejected in Airtable, but no rejection email is ever sent automatically — any outreach is up to the recruiter.',
       },
       {
         title: 'Send the questionnaire',
@@ -524,7 +524,7 @@ export const projects: Project[] = [
     ],
     guardrails: [
       'One scoring rubric for every candidate, with evidence notes kept for review.',
-      'The system never sends a rejection. A person makes every hiring decision.',
+      'Rejected status is recorded internally, but no automated rejection message ever reaches a candidate — a person decides if and how to follow up.',
       'Candidate data stays in Airtable. Chat models receive only the fields needed to score.',
       'Draft questions and scores are editable, and the recruiter sees the source text.',
     ],
