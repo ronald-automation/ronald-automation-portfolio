@@ -100,12 +100,14 @@ Card order is fixed as above. Benchmarks are modeled, sandbox-tested estimates, 
 
 - **What it does:** Live phone calls: checks slots, books, reschedules, cancels, looks up existing appointments, and logs outcomes — built to handle more lines and a busier calendar without changing the call flow.
 - **Benchmark:** Zero double-bookings via live calendar validation; handles concurrent calls outside staffed hours. Keep the qualified wording, never plain "24/7".
+- **Call Results copy (drawer step: "Log the outcome"):** "After the call, the session's information and summary are saved in Airtable for further review."
 - **Scope (reference only):** 5 tool-call workflows: GetSlots, BookSlots, UpdateSlots, CancelSlots, Call Results.
 
 ### 3. HR Evaluation and Screening Assistant
 
 - **What it does:** Parses resumes, scores fit, emails tailored questionnaires to shortlisted candidates, schedules interviews, and generates screening questions — scales from a handful of applicants to high-volume hiring seasons without adding manual review steps.
 - **Benchmark:** 100% standardized first-pass scoring; recruiter review reserved for shortlisted candidates, humans keep final hiring control.
+- **Rejection wording (must stay accurate):** candidates below the fit line are marked rejected in Airtable, but no rejection email is ever sent automatically. Any candidate outreach is a person's decision. Never write "never reject", "no automated rejection is sent" or "the system never sends a rejection".
 - **Scope (reference only):** 3 workflows. Interview scheduling and screening-question generation share Workflow 3.
 
 ### 4. Invoice-to-QuickBooks Automation
