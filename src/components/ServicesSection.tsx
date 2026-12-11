@@ -52,8 +52,10 @@ export function ServicesSection() {
               </header>
 
               <div className="flex flex-1 flex-col px-5 py-5">
-                <h3 className="text-[17px] font-bold leading-snug text-ink">{service.title}</h3>
-                <p className="mt-3 text-[13.5px] leading-[1.65] text-ink/70">{service.summary}</p>
+                <div className="min-h-[128px] md:min-h-[220px] lg:min-h-[152px] xl:min-h-[104px]">
+                  <h3 className="text-[17px] font-bold leading-snug text-ink">{service.title}</h3>
+                  <p className="mt-3 text-[13.5px] leading-[1.65] text-ink/70">{service.summary}</p>
+                </div>
 
                 <ul className="mb-6 mt-5 flex flex-col gap-2 border-t border-grid pt-4">
                   {service.includes.map((item) => (
