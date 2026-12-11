@@ -410,13 +410,13 @@ export const projects: Project[] = [
       {
         title: 'Reply in Messenger',
         detail:
-          'n8n sends the reply back in the same run. Unmatched questions take the fallback branch to a human inbox.',
+          'n8n sends the reply back in the same run. Questions the document does not answer get a short generic reply, not a human hand-off.',
       },
     ],
     guardrails: [
       'Signature verification rejects forged webhook calls.',
-      'Only FAQ and policy content is in scope. Off-topic questions get a polite hand-off.',
-      'Unknown intents take branch B, which notifies a human instead of guessing.',
+      'Only FAQ and policy content is in scope. Off-topic questions get a polite decline instead of a made-up answer.',
+      'Unknown intents get a short generic reply. The workflow does not notify a person and does not guess.',
       'Google Docs remains the single source, so a policy change needs no workflow rebuild.',
     ],
   },
@@ -542,14 +542,15 @@ export const projects: Project[] = [
     filters: ['Zapier', 'Back-Office'],
     stack: ['Zapier', 'Gmail', 'Google Drive', 'Gemini', 'QuickBooks', 'Google Sheets', 'Slack'],
     summary:
-      'Captures PDF invoices from email or Drive, extracts line items and tax with a confidence score, creates bills above the threshold, flags weak reads to Slack and logs every run — handles a growing vendor list and invoice volume without extra setup per vendor.',
+      'Captures PDF invoices from email or Drive, extracts line items and tax with a confidence score, creates bills at or above the threshold, flags weak reads to Slack and logs every run — handles a growing vendor list and invoice volume without extra setup per vendor.',
     benchmark: 'Under 60 seconds per invoice; eliminates duplicate vendor creation; blocks low-confidence reads from corrupting the ledger.',
     problem:
       'Invoice PDFs arrive from many vendors in many layouts. Keying them by hand is slow, and one mistyped amount or duplicate vendor corrupts the books for weeks.',
     howItWorks: [
       {
         title: 'Catch every invoice',
-        detail: 'One Zap watches a Gmail label, the other watches a Drive folder. Both send the file to one processor.',
+        detail:
+          'Zap 1 watches the Gmail inbox and keeps only emails with invoice attachments, then saves the file to Google Drive. Zap 2 picks it up from Drive and processes it.',
       },
       {
         title: 'Extract with a score',
@@ -650,7 +651,7 @@ export const projects: Project[] = [
       {
         title: 'Apply the rules',
         detail:
-          'Refunds and cancellations follow one rule table. Bulk or mid-craft exceptions post to Slack for a decision.',
+          'Refunds and cancellations run through one filtering and routing process. Only cancellations on completed orders with an unpaid balance and shipping fee go to Slack for manager assessment and approval.',
       },
       {
         title: 'Close the loop',
@@ -659,7 +660,8 @@ export const projects: Project[] = [
     ],
     guardrails: [
       'One refund and cancellation rule table decides every case, so two customers get the same answer.',
-      'Customers can only request shipping-detail changes after an order is placed — never changes to the order itself. Cancellations follow stage-based rules, and orders already in crafting or completed trigger a Slack alert so the manager can assess work and materials before contacting the customer.',
+      'Shipping-detail changes stay open only while the order waits for final payment: after crafting finishes and before the balance is paid. Once shipping is booked, a Reject Changes step blocks further edits and emails the customer. Customers never change the order itself.',
+      'Cancellations follow two paths. If crafting has started but the order is still eligible to cancel, a Slack alert lets the manager assess work and materials, and the manager personally contacts the customer with the outcome — no automated email. Every other case — already in delivery and unable to cancel, a duplicate request, a deposit refund decision or an order not found — sends an automated email to the customer.',
       'Shipping rates come from EasyPost per parcel, and the label count must match the parcel count.',
       'Every status change writes to Sheets and Trello, so the board and the record cannot drift apart.',
     ],
@@ -688,7 +690,7 @@ export const projects: Project[] = [
       'Slack',
     ],
     summary:
-      'Merges email, form and follow-up inquiries, enforces an un-overridable safety floor, finds SOPs and past tickets by vector search, drafts HTML replies for review, caps follow-ups and archives every resolution — scales from a handful of tickets a day to high inbound volume, since the SOP search and vector archive grow with you.',
+      'Merges email, form and follow-up inquiries, enforces an un-overridable safety floor, finds SOPs and past tickets by vector search, drafts HTML replies for review, caps follow-ups and archives every resolution and escalated ticket — scales from a handful of tickets a day to high inbound volume, since the SOP search and vector archive grow with you.',
     benchmark:
       '100% human-reviewed outbound drafts; prevents infinite follow-up loops; builds a self-updating vector ticket archive.',
     problem:
@@ -722,7 +724,7 @@ export const projects: Project[] = [
       {
         title: 'Archive the resolution',
         detail:
-          'Sent replies are audited into Supabase, which makes the next search better.',
+          'Resolved and escalated tickets are embedded and saved to Supabase, so every case ends up on record and the next search gets better.',
       },
     ],
     guardrails: [
