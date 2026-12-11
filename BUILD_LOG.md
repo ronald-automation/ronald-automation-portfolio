@@ -1,7 +1,7 @@
 # Build Log — AI Automation Specialist Portfolio
 
 ## Last updated
-December 11, 2026 — Content-accuracy pass on two drawer texts (AI Receptionist Call Results step, HR rejection wording). `npm run build` passes and the new text was checked in the dev build. The Vercel deploy is still open and needs the owner's Vercel account.
+December 11, 2026 — Content-accuracy pass on two drawer texts (AI Receptionist Call Results step, HR rejection wording). `npm run build` passes, and the new text is live on the new Freebuff Sites URL `https://ronald-automation-portfolio-dstmz9.freebuff.site/`. The Vercel deploy is still open and needs the owner's Vercel account.
 
 ## Status
 - [x] Prompt 1 — Foundation, Theme & Positioning
@@ -113,6 +113,8 @@ December 11, 2026 — Content-accuracy pass on two drawer texts (AI Receptionist
 - The HR "Full Workflow" diagram confirms the behavior: the false branch of "Applicant a Potential Hire?" goes to an Airtable `Rejected` (update: record) node, and that branch has no email node.
 - No other copy implied that rejection never happens. The HR summary and benchmark only mention shortlisted candidates and recruiter review, which stays true.
 - `docs/BLUEPRINT.md` Section 4 gained the two canonical lines: the Call Results copy, and a rejection-wording rule that bans "never reject" / "no automated rejection is sent" / "the system never sends a rejection".
+- Re-published on Freebuff Sites under the new account. The old site `ronald-automation-portfolio-7njshi.freebuff.site` belongs to the previous account and cannot be updated from here, so the live URL is now `https://ronald-automation-portfolio-dstmz9.freebuff.site/`. `freebuff/worker.js` + `freebuff/manifest.json` are the static-asset deploy helper for Sites.
+- Checked on that live URL in a browser: both drawers show the new text, the three old phrases are absent, the PDF returns 200, and no console errors fired.
 
 ## Next exact step
 Deploy to Vercel. Owner action first: sign in at vercel.com with GitHub, choose "Add New → Project", import `ronald-automation/ronald-automation-portfolio`, and confirm these settings: Framework preset Vite, Build command `npm run build`, Output directory `dist`, Install command `npm ci`, Node.js 20.x, no environment variables, no SPA rewrite. Then paste the live `*.vercel.app` URL here, re-run the Section 12 link and mobile checks on that URL, and replace the Freebuff live URL in this file.
